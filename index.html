@@ -173,6 +173,112 @@
 
     <!-- JavaScript Logic -->
     <script>
+        const readingPassages = {
+            p1: `<div class="mb-4 p-4 bg-slate-50 border-l-4 border-indigo-500 rounded-r-xl text-sm font-normal text-slate-700 space-y-2 leading-relaxed">
+                <p class="text-xs font-bold uppercase tracking-wider text-indigo-600">Passage (Questions 1–10)</p>
+                <p>Precipitation, commonly referred to as rainfall, is a measure of the quantity of water in the form of either rain, hail, or snow which reaches the ground. The average annual precipitation over the whole of the United States is thirty-six inches. It should be understood, however, that a foot of snow is not equal to a foot of precipitation. A general formula for computing the precipitation of snowfall is that ten inches of snow is equal to one inch of precipitation. In New York State, for example, twenty inches of snow in one year would be recorded as only two inches of precipitation. Forty inches of rain would be recorded as forty inches of precipitation. The total annual precipitation would be recorded as forty-two inches.</p>
+                <p>The amount of precipitation is a combined result of several factors, including location, altitude, proximity to the sea, and the direction of prevailing winds. Most of the precipitation in the United States is brought originally by prevailing winds from the Pacific Ocean, the Gulf of Mexico, the Atlantic Ocean, and the Great Lakes. Because these prevailing winds generally come from the West, the Pacific Coast receives more annual precipitation than the Atlantic Coast. Along the Pacific Coast itself, however, altitude causes some diversity in rainfall. The mountain ranges of the United States, especially the Rocky Mountain Range and the Appalachian Mountain Range, influence the amount of precipitation in their areas. East of the Rocky Mountains, the annual precipitation decreases substantially from that west of the Rocky Mountains. The precipitation north of the Appalachian Mountains is about 40 percent less than that south of the Appalachian Mountains.</p>
+            </div>`,
+            p2: `<div class="mb-4 p-4 bg-slate-50 border-l-4 border-indigo-500 rounded-r-xl text-sm font-normal text-slate-700 space-y-2 leading-relaxed">
+                <p class="text-xs font-bold uppercase tracking-wider text-indigo-600">Passage (Questions 11–20)</p>
+                <p>Course numbers are an indication of which courses are open to various categories of students at the University. Undergraduate courses with the numbers 100 or 200 are generally introductory courses appropriate for freshmen or sophomores, whereas courses with the numbers 300 or 400 often have prerequisites and are open to juniors and seniors only. Courses with the numbers 800 or above are open only to graduate students. Certain graduate courses, generally those devoted to introductory material, are numbered 400 for undergraduate students who qualify to take them and 600 for graduate students. Courses designed for students seeking a professional degree carry a 500 number for undergraduate students and a 700 number for graduate students. Courses numbered 99 or below are special interest courses that do not carry academic credit. If students elect to take a special interest course, it will not count toward the number of hours needed to complete graduation requirements.</p>
+                <p>A full-time undergraduate student is expected to take courses that total twelve to eighteen credit hours. A full-time graduate student is expected to take courses that total ten to sixteen credit hours. Students holding assistantships are expected to enroll for proportionately fewer hours. A part-time graduate student may register for a minimum of three credit hours. An overload, that is, more than the maximum number of hours, may be taken with the approval of an academic advisor. To register for an overload, students must submit the appropriate approval form when registering. Overloads above 24 hours will not be approved under any circumstances.</p>
+            </div>`,
+            p3: `<div class="mb-4 p-4 bg-slate-50 border-l-4 border-indigo-500 rounded-r-xl text-sm font-normal text-slate-700 space-y-2 leading-relaxed">
+                <p class="text-xs font-bold uppercase tracking-wider text-indigo-600">Passage (Questions 21–30)</p>
+                <p>During the nineteenth century, women in the United States organized and participated in a large number of reform movements, including movements to reorganize the prison system, improve education, ban the sale of alcohol, and, most importantly, to free the slaves. Some women saw similarities in the social status of women and slaves. Women like Elizabeth Cady Stanton and Lucy Stone were feminists and abolitionists who supported the rights of both women and blacks. A number of male abolitionists, including William Lloyd Garrison and Wendell Philips, also supported the rights of women to speak and participate equally with men in antislavery activities. Probably more than any other movement, abolitionism offered women a previously denied entry into politics. They became involved primarily in order to better their living conditions and the conditions of others.</p>
+                <p>When the Civil War ended in 1865, the Fourteenth and Fifteenth Amendments to the Constitution adopted in 1868 and 1870 granted citizenship and suffrage to blacks but not to women. Discouraged but resolved, feminists influenced more and more women to demand the right to vote. In 1869, the Wyoming Territory had yielded to demands by feminists, but eastern states resisted more stubbornly than before. A women's suffrage bill had been presented to every Congress since 1878 but it continually failed to pass until 1920, when the Nineteenth Amendment granted women the right to vote.</p>
+            </div>`,
+            p4: `<div class="mb-4 p-4 bg-slate-50 border-l-4 border-indigo-500 rounded-r-xl text-sm font-normal text-slate-700 space-y-2 leading-relaxed">
+                <p class="text-xs font-bold uppercase tracking-wider text-indigo-600">Passage (Questions 31–40)</p>
+                <p>Fertilizer is any substance that can be added to the soil to provide chemical elements essential for plant nutrition. Natural substances such as animal droppings and straw have been used as fertilizers for thousands of years, and lime has been used since the Romans introduced it during the Empire. It was not until the nineteenth century, in fact, that chemical fertilizers became popular. Today, both natural and synthetic fertilizers are available in a variety of forms.</p>
+                <p>A complete fertilizer is usually marked with a formula consisting of three numbers, such as 4-8-2 or 3-6-4, which designate the percentage content of nitrogen, phosphoric acid, and potash in the order stated.</p>
+                <p>Synthetic fertilizers are available in either solid or liquid form. Solids, in the shape of chemical granules are popular because they are easy to store and apply. Recently, liquids have shown an increase in popularity, accounting for about 20 percent of the nitrogen fertilizer used throughout the world. Formerly, powders were also used, but these were found to be less convenient than either solids or liquids.</p>
+                <p>Fertilizers have no harmful effects on the soil, the crop, or the consumer as long as they are used according to recommendations based on the results of local research. Occasionally, however, farmers may use more fertilizer than necessary, damaging not only the crop but also the animals or humans that eat it. Accumulations of fertilizer in the water supply accelerate the growth of algae and, consequently, may disturb the natural cycle of life, contributing to the death of fish. Too much fertilizer on grass can cause digestive disorders in cattle and in infants who drink cow's milk.</p>
+            </div>`,
+            p5: `<div class="mb-4 p-4 bg-slate-50 border-l-4 border-indigo-500 rounded-r-xl text-sm font-normal text-slate-700 space-y-2 leading-relaxed">
+                <p class="text-xs font-bold uppercase tracking-wider text-indigo-600">Passage (Questions 41–50)</p>
+                <p>In 1626, Peter Minuit, governor of the Dutch settlements in North America known as New Amsterdam, negotiated with Canarsee Indian chiefs for the purchase of Manhattan Island for merchandise valued at sixty guilders or about $24.12. He purchased the island for the Dutch West India Company.</p>
+                <p>The next year, Fort Amsterdam was built by the company at the extreme southern tip of the island. Because attempts to encourage Dutch immigration were not immediately successful, offers, generous by the standards of the era, were extended throughout Europe. Consequently, the settlement became the most heterogeneous of the North American colonies. By 1637, the fort had expanded into the village of New Amsterdam, and other small communities had grown up around it, including New Haarlem and Stuyvesant's Bouwery, and New Amsterdam began to prosper, developing characteristics religious and linguistic tolerance unusual for the times. By 1643, it was reported that eighteen different languages were heard in New Amsterdam alone.</p>
+                <p>Among the multilingual settlers was a large group of English colonists from Connecticut and Massachusetts who supported the English King's claim to all of New Netherlands set out in a charter that gave the territory to his brother James, the Duke of York. In 1664, when the English sent a formidable fleet of warships into the New Amsterdam harbor, Dutch governor Peter Stuyvesant surrendered without resistance.</p>
+                <p>When the English acquired the island, the village of New Amsterdam was renamed New York in honor of the Duke. By the onset of the Revolution, New York City was already a bustling commercial center. After the war, it was selected as the first capital of the United States. Although the government was eventually moved, first to Philadelphia and then to Washington, D.C., New York City has remained the unofficial commercial capital.</p>
+                <p>During the 1690s, New York became a haven for pirates who conspired with leading merchants to exchange supplies for their ships in return for a share in the plunder. As a colony, New York exchanged many agricultural products for English manufactured goods. In addition, trade with the West Indies prospered. Three centuries after his initial trade with the Indians, Minuit's tiny investment was worth more than seven billion dollars.</p>
+            </div>`
+        };
+
+        const toeflReadingQuestions = [
+            // Passage 1 (Q1-Q10)
+            { q: "What does this passage mainly discuss?", opts: ["(A) Precipitation", "(B) Snowfall", "(C) New York State", "(D) A general formula"], ans: 0 },
+            { q: "Which of the following is another word that is often used in place of precipitation?", opts: ["(A) Humidity", "(B) Wetness", "(C) Rainfall", "(D) Rain-snow"], ans: 2 },
+            { q: "The term precipitation includes", opts: ["(A) only rainfall", "(B) rain, hail, and snow", "(C) rain, snow, and humidity", "(D) rain, hail, and humidity"], ans: 1 },
+            { q: "What is the average annual rainfall in inches in the United States?", opts: ["(A) Thirty-six inches", "(B) Thirty-eight inches", "(C) Forty inches", "(D) Forty-two inches"], ans: 0 },
+            { q: "If a state has 40 inches of snow in a year, by how much does this increase the annual precipitation?", opts: ["(A) By two feet", "(B) By four inches", "(C) By four feet", "(D) By 40 inches"], ans: 1 },
+            { q: "The phrase \"proximity to\" in line 10 is closest in meaning to", opts: ["(A) communication with", "(B) dependence on", "(C) nearness to", "(D) similarity to"], ans: 2 },
+            { q: "Where is the annual precipitation highest?", opts: ["(A) The Atlantic Coast", "(B) The Great Lakes", "(C) The Gulf of Mexico", "(D) The Pacific Coast"], ans: 3 },
+            { q: "Which of the following was NOT mentioned as a factor in determining the amount of precipitation that an area will receive?", opts: ["(A) Mountains", "(B) Latitude", "(C) The sea", "(D) Wind"], ans: 1 },
+            { q: "The word \"substantially\" in line 17 could best be replaced by", opts: ["(A) fundamentally", "(B) slightly", "(C) completely", "(D) apparently"], ans: 0 },
+            { q: "The word \"that\" in line 19 refers to", opts: ["(A) decreases", "(B) precipitation", "(C) areas", "(D) mountain ranges"], ans: 1 },
+
+            // Passage 2 (Q11-Q20)
+            { q: "Where would this passage most likely be found?", opts: ["(A) In a syllabus", "(B) In a college catalog", "(C) In an undergraduate course", "(D) In a graduate course"], ans: 1 },
+            { q: "What is the purpose of the passage?", opts: ["(A) To inform", "(B) To persuade", "(C) To criticize", "(D) To apologize"], ans: 0 },
+            { q: "The word \"prerequisites\" in line 4 is closest in meaning to", opts: ["(A) courses required before enrolling", "(B) courses needed for graduation", "(C) courses that include additional charges", "(D) courses that do not carry academic credit"], ans: 0 },
+            { q: "The word \"those\" in line 6 refers to", opts: ["(A) graduate students", "(B) graduate courses", "(C) introductory courses", "(D) course numbers"], ans: 1 },
+            { q: "Which classification of students would be eligible to enroll in Mechanical Engineering 850?", opts: ["(A) A graduate student", "(B) A part-time student", "(C) A full-time student", "(D) An undergraduate student"], ans: 0 },
+            { q: "If an undergraduate student uses the number 520 to register for an accounting course, what number would a graduate student probably use to register for the same course?", opts: ["(A) Accounting 520", "(B) Accounting 620", "(C) Accounting 720", "(D) Accounting 820"], ans: 2 },
+            { q: "How is a student who registers for eight credit hours classified?", opts: ["(A) Full-time student", "(B) Graduate student", "(C) Part-time student", "(D) Non-degree student"], ans: 2 },
+            { q: "Which of the following courses would not be included in the list of courses for graduation?", opts: ["(A) English 90", "(B) English 100", "(C) English 300", "(D) English 400"], ans: 0 },
+            { q: "A graduate student may NOT", opts: ["(A) enroll in a course numbered 610", "(B) register for only one one-hour course", "(C) register for courses if he has an assistantship", "(D) enroll in an introductory course"], ans: 1 },
+            { q: "The phrase \"under any circumstances\" in line 18 is closest in meaning to", opts: ["(A) without cause", "(B) without permission", "(C) without exception", "(D) without a good reason"], ans: 2 },
+
+            // Passage 3 (Q21-Q30)
+            { q: "With what topic is the passage primarily concerned?", opts: ["(A) The Wyoming Territory", "(B) The Fourteenth and Fifteenth Amendments", "(C) Abolitionists", "(D) Women's suffrage"], ans: 3 },
+            { q: "The word \"ban\" in line 3 most nearly means to", opts: ["(A) encourage", "(B) publish", "(C) prohibit", "(D) limit"], ans: 2 },
+            { q: "The word \"supported\" in line 5 could best be replaced by", opts: ["(A) disregarded", "(B) acknowledged", "(C) contested", "(D) promoted"], ans: 3 },
+            { q: "According to the passage, why did women become active in politics?", opts: ["(A) To improve the conditions of life that existed at the time", "(B) To support Elizabeth Cady Stanton for president", "(C) To be elected to public office", "(D) To amend the Declaration of Independence"], ans: 0 },
+            { q: "The word \"primarily\" in line 9 is closest in meaning to", opts: ["(A) above all", "(B) somewhat", "(C) finally", "(D) always"], ans: 0 },
+            { q: "What had occurred shortly after the Civil War?", opts: ["(A) The Wyoming Territory was admitted to the Union.", "(B) A women's suffrage bill was introduced in Congress.", "(C) The eastern states resisted the end of the war.", "(D) Black people were granted the right to vote."], ans: 3 },
+            { q: "The word \"suffrage\" in line 12 could best be replaced by which of the following?", opts: ["(A) pain", "(B) citizenship", "(C) freedom from bondage", "(D) the right to vote"], ans: 3 },
+            { q: "What does the Nineteenth Amendment guarantee?", opts: ["(A) Voting rights for blacks", "(B) Citizenship for blacks", "(C) Voting rights for women", "(D) Citizenship for women"], ans: 2 },
+            { q: "The word \"it\" in line 16 refers to", opts: ["(A) bill", "(B) Congress", "(C) Nineteenth Amendment", "(D) vote"], ans: 0 },
+            { q: "When were women allowed to vote throughout the United States?", opts: ["(A) After 1866", "(B) After 1870", "(C) After 1878", "(D) After 1920"], ans: 3 },
+
+            // Passage 4 (Q31-Q40)
+            { q: "With which of the following topics is the passage primarily concerned?", opts: ["(A) Local research and harmful effects of fertilizer", "(B) Advantages and disadvantages of liquid fertilizer", "(C) A formula for the production of fertilizer", "(D) Content, form, and effects of fertilizer"], ans: 3 },
+            { q: "The word \"essential\" in line 2 could best be replaced by which of the following?", opts: ["(A) limited", "(B) preferred", "(C) anticipated", "(D) required"], ans: 3 },
+            { q: "In the formula 3-6-4", opts: ["(A) the content of nitrogen is greater than that of potash", "(B) the content of potash is greater than that of phosphoric acid", "(C) the content of phosphoric acid is less than that of nitrogen", "(D) the content of nitrogen is less than that of phosphoric acid"], ans: 3 },
+            { q: "Which of the following has the smallest percentage content in the formula 4-8-2?", opts: ["(A) Nitrogen", "(B) Phosphorus", "(C) Acid", "(D) Potash"], ans: 3 },
+            { q: "What is the percentage of nitrogen in a 5-8-7 formula fertilizer?", opts: ["(A) 3 percent", "(B) 5 percent", "(C) 7 percent", "(D) 8 percent"], ans: 1 },
+            { q: "The word \"designate\" in line 8 could be replaced by", opts: ["(A) modify", "(B) specify", "(C) limit", "(D) increase"], ans: 1 },
+            { q: "Which of the following statements about fertilizer is true?", opts: ["(A) Powders are more popular than ever.", "(B) Solids are difficult to store.", "(C) Liquids are increasing in popularity.", "(D) Chemical granules are difficult to apply."], ans: 2 },
+            { q: "The word \"these\" in line 13 refers to", opts: ["(A) powders", "(B) solids", "(C) liquids", "(D) fertilizer"], ans: 0 },
+            { q: "The word \"convenient\" in line 14 is closest in meaning to", opts: ["(A) effective", "(B) plentiful", "(C) easy to use", "(D) cheap to produce"], ans: 2 },
+            { q: "What happens when too much fertilizer is used?", opts: ["(A) Local research teams provide recommendations.", "(B) Algae in the water supplies begin to die.", "(C) Animals and humans may become ill.", "(D) Crops have no harmful effects."], ans: 2 },
+
+            // Passage 5 (Q41-Q50)
+            { q: "Which of the following would be the best title for this passage?", opts: ["(A) A History of New York City", "(B) An Account of the Dutch Colonies", "(C) A Biography of Peter Minuit", "(D) The First Capital of the United States"], ans: 0 },
+            { q: "What did the Indians receive in exchange for their island?", opts: ["(A) Sixty Dutch guilders", "(B) $24.12 U.S.", "(C) Goods and supplies", "(D) Land in New Amsterdam"], ans: 2 },
+            { q: "Where was New Amsterdam located?", opts: ["(A) In Holland", "(B) In North America", "(C) On the island of Manhattan", "(D) In India"], ans: 1 },
+            { q: "The word \"heterogeneous\" in line 8 could best be replaced by", opts: ["(A) liberal", "(B) renowned", "(C) diverse", "(D) prosperous"], ans: 2 },
+            { q: "Why were so many languages spoken in New Amsterdam?", opts: ["(A) The Dutch West India Company was owned by England.", "(B) The Dutch West India Company allowed freedom of speech.", "(C) The Dutch West India Company recruited settlers from many different countries in Europe.", "(D) The Indians who lived there before the Dutch West India Company purchase spoke many languages."], ans: 2 },
+            { q: "The word \"formidable\" in line 17 is closest in meaning to", opts: ["(A) powerful", "(B) modern", "(C) expensive", "(D) unexpected"], ans: 0 },
+            { q: "The name of New Amsterdam was changed", opts: ["(A) to avoid a war with England", "(B) to honor the Duke of York", "(C) to attract more English colonists from Connecticut and Massachusetts", "(D) to encourage trade during the 1690s"], ans: 1 },
+            { q: "The word \"it\" in line 21 refers to", opts: ["(A) Revolution", "(B) New York City", "(C) the island", "(D) the first capital"], ans: 1 },
+            { q: "Which city was the first capital of the new United States?", opts: ["(A) New Amsterdam", "(B) New York", "(C) Philadelphia", "(D) Washington"], ans: 1 },
+            { q: "On what date was Manhattan valued at $7 billion?", opts: ["(A) 1626", "(B) 1726", "(C) 1656", "(D) 1926"], ans: 3 }
+        ].map((item, idx) => {
+            const pKey = idx < 10 ? 'p1' : idx < 20 ? 'p2' : idx < 30 ? 'p3' : idx < 40 ? 'p4' : 'p5';
+            const qNum = (idx % 10) + 1;
+            return {
+                id: idx + 79,
+                section: "TOEFL PBT - Reading Comprehension",
+                audioUrl: "",
+                question: `${readingPassages[pKey]}<div><span class="font-bold text-indigo-700">[Reading Q${qNum}]</span> ${item.q}</div>`,
+                options: item.opts,
+                answer: item.ans
+            };
+        });
+
         const testBank = {
             toefl: [
                 // --- TOEFL SECTION 1: LISTENING COMPREHENSION (Soal 1 - 38) ---
@@ -260,14 +366,7 @@
                 { id: 78, section: "TOEFL PBT - Written Expression", audioUrl: "", question: "The regulation <span class='underline decoration-2 underline-offset-4'>requires</span> <strong class='text-indigo-600'>(A)</strong> that everyone who <span class='underline decoration-2 underline-offset-4'>holds</span> <strong class='text-indigo-600'>(B)</strong> a nonimmigrant visa <span class='underline decoration-2 underline-offset-4'>reports</span> <strong class='text-indigo-600'>(C)</strong> an address to the federal government <span class='underline decoration-2 underline-offset-4'>in</span> January of each year. <strong class='text-indigo-600'>(D)</strong>", options: ["(A)", "(B)", "(C)", "(D)"], answer: 2 },
 
                 // --- TOEFL SECTION 3: READING COMPREHENSION (Soal 79 - 128) ---
-                ...Array.from({length: 50}, (_, i) => ({
-                    id: i + 79,
-                    section: "TOEFL PBT - Reading Comprehension",
-                    audioUrl: "",
-                    question: `Reading Comprehension Question #${i + 1} based on the passages provided in the TOEFL PBT test.`,
-                    options: ["Option A", "Option B", "Option C", "Option D"],
-                    answer: i % 4
-                }))
+                ...toeflReadingQuestions
             ],
             toeic: [
                 // --- PART 1: PHOTOGRAPHS (Soal 1 - 10) ---
@@ -347,7 +446,7 @@
                 { id: 90, section: "TOEIC - Listening Part 4", audioUrl: "https://raw.githubusercontent.com/aoc1026/CBT-English/main/Tactics-For-TOEIC-Practice-Test.mp3", question: "Why is the appointment being rescheduled?", options: ["The shop will be closed.", "The doctor is out of town.", "The stylist is sick.", "The mechanic is not available."], answer: 1 },
                 { id: 91, section: "TOEIC - Listening Part 4", audioUrl: "https://raw.githubusercontent.com/aoc1026/CBT-English/main/Tactics-For-TOEIC-Practice-Test.mp3", question: "What will Ms. Cho receive?", options: ["A gift certificate", "A note of apology", "A discount on a service", "A gift basket"], answer: 3 },
                 { id: 92, section: "TOEIC - Listening Part 4", audioUrl: "https://raw.githubusercontent.com/aoc1026/CBT-English/main/Tactics-For-TOEIC-Practice-Test.mp3", question: "Where is the talk probably being given?", options: ["On a tour bus", "At a conference center", "In a museum", "In a university lecture hall"], answer: 2 },
-                { id: 93, section: "TOEFL PBT - Listening Part 4", audioUrl: "https://raw.githubusercontent.com/aoc1026/CBT-English/main/Tactics-For-TOEIC-Practice-Test.mp3", question: "What will the listeners learn about?", options: ["Famous explorers", "Asian art", "Prehistoric tools", "Native American history"], answer: 1 },
+                { id: 93, section: "TOEIC - Listening Part 4", audioUrl: "https://raw.githubusercontent.com/aoc1026/CBT-English/main/Tactics-For-TOEIC-Practice-Test.mp3", question: "What will the listeners learn about?", options: ["Famous explorers", "Asian art", "Prehistoric tools", "Native American history"], answer: 1 },
                 { id: 94, section: "TOEIC - Listening Part 4", audioUrl: "https://raw.githubusercontent.com/aoc1026/CBT-English/main/Tactics-For-TOEIC-Practice-Test.mp3", question: "What will the listeners have the opportunity to do?", options: ["View movies", "Sample food", "Meet artists", "Try on costumes"], answer: 1 },
                 { id: 95, section: "TOEIC - Listening Part 4", audioUrl: "https://raw.githubusercontent.com/aoc1026/CBT-English/main/Tactics-For-TOEIC-Practice-Test.mp3", question: "What is the report mainly about?", options: ["Construction of a fitness center", "The opening of new laboratories", "Recognition of a company's health program", "The appointment of a new company director"], answer: 2 },
                 { id: 96, section: "TOEIC - Listening Part 4", audioUrl: "https://raw.githubusercontent.com/aoc1026/CBT-English/main/Tactics-For-TOEIC-Practice-Test.mp3", question: "According to the report, who gave the company special acknowledgment?", options: ["A sports association", "A government commission", "A pharmaceutical organization", "A popular magazine"], answer: 1 },
