@@ -153,11 +153,13 @@
                 <p id="res-inst" class="font-semibold text-slate-800 text-sm">-</p>
             </div>
 
-            <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-6 mb-6">
+            <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-6 mb-4">
                 <p class="text-sm text-indigo-600 uppercase tracking-wider font-semibold">Skor Akhir Anda</p>
                 <p id="final-score" class="text-5xl font-extrabold text-indigo-700 my-2">0</p>
                 <p id="score-description" class="text-sm text-slate-600 font-medium">Benar 0 dari 0 soal</p>
             </div>
+
+            <p id="sheet-sync-status" class="text-xs font-medium text-slate-500 mb-6">Menyimpan hasil ke Google Sheets...</p>
 
             <button onclick="location.reload()" class="bg-slate-900 hover:bg-slate-800 text-white font-semibold px-6 py-2.5 rounded-xl transition">
                 Keluar / Ulangi Tes
@@ -173,6 +175,8 @@
 
     <!-- JavaScript Logic -->
     <script>
+        const GOOGLE_SHEET_ENGLISH_URL = "https://script.google.com/macros/s/AKfycbzPLoNkuaNe8JinaVc9iEiWorkHSA2ZBXMXEbS5lLNGymkO8Ie4-xuWdXszyhaWSwnNHw/exec";
+
         const AUDIO_TOEFL_A = "https://raw.githubusercontent.com/aoc1026/CBT-English/main/toefl-part-a.mp3";
         const AUDIO_TOEFL_B = "https://raw.githubusercontent.com/aoc1026/CBT-English/main/toefl-part-b.mp3";
         const AUDIO_TOEFL_C = "https://raw.githubusercontent.com/aoc1026/CBT-English/main/toefl-part-c.mp3";
@@ -549,7 +553,7 @@
             let progress = ((currentQuestionIndex + 1) / currentQuestions.length) * 100;
             document.getElementById('progress-bar').style.width = `${progress}%`;
 
-            // Sinkronisasi pemutar audio otomatis per bagian (tidak tertukar antara TOEFL Part A/B/C & TOEIC)
+            // Sinkronisasi pemutar audio otomatis per bagian
             let masterAudioContainer = document.getElementById('master-audio-container');
             let masterAudio = document.getElementById('master-audio-player');
             let audioPartTag = document.getElementById('audio-part-tag');
@@ -640,6 +644,33 @@
             document.getElementById('res-inst').textContent = participantData.institution;
             document.getElementById('final-score').textContent = finalScoreVal;
             document.getElementById('score-description').textContent = `Jawaban Benar: ${correctCount} dari ${currentQuestions.length} soal`;
+
+            // Kirim hasil ke Google Sheets (terpisah per jalur tes: TOEFL / TOEIC / IELTS)
+            let statusEl = document.getElementById('sheet-sync-status');
+            if (GOOGLE_SHEET_ENGLISH_URL && GOOGLE_SHEET_ENGLISH_URL.startsWith("https://")) {
+                fetch(GOOGLE_SHEET_ENGLISH_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        name: participantData.name,
+                        institution: participantData.institution,
+                        testType: currentTestType,
+                        correctCount: correctCount,
+                        totalQuestions: currentQuestions.length,
+                        score: finalScoreVal
+                    })
+                })
+                .then(() => {
+                    statusEl.textContent = "✓ Hasil ujian telah dikirim ke Google Sheets.";
+                    statusEl.className = "text-xs font-semibold text-emerald-600 mb-6";
+                })
+                .catch(err => {
+                    console.error("Gagal mengirim skor ke Google Sheets:", err);
+                    statusEl.textContent = "⚠ Gagal mengirim otomatis ke Google Sheets.";
+                    statusEl.className = "text-xs font-semibold text-amber-600 mb-6";
+                });
+            }
         }
     </script>
 </body>
