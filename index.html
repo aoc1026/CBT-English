@@ -28,7 +28,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                 </svg>
                 <span class="text-sm text-slate-300">Waktu:</span>
-                <span id="time-remaining" class="font-mono font-bold text-amber-400 text-lg">60:00</span>
+                <span id="time-remaining" class="font-mono font-bold text-amber-400 text-lg">45:00</span>
             </div>
         </div>
     </header>
@@ -67,7 +67,7 @@
                 <button onclick="startTest('toeic')" class="bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-500 text-emerald-700 p-4 rounded-xl shadow-sm transition text-left group flex flex-col justify-between">
                     <div>
                         <div class="text-base font-bold mb-1 group-hover:translate-x-1 transition">TOEIC ➔</div>
-                        <p class="text-[11px] text-slate-600">Business Listening (Part 1-4 Complete).</p>
+                        <p class="text-[11px] text-slate-600">Listening & Reading Complete (200 Questions).</p>
                     </div>
                 </button>
                 <!-- IELTS -->
@@ -247,7 +247,7 @@
             { q: "The word \"it\" in line 16 refers to", opts: ["(A) bill", "(B) Congress", "(C) Nineteenth Amendment", "(D) vote"], ans: 0 },
             { q: "When were women allowed to vote throughout the United States?", opts: ["(A) After 1866", "(B) After 1870", "(C) After 1878", "(D) After 1920"], ans: 3 },
             { q: "With which of the following topics is the passage primarily concerned?", opts: ["(A) Local research and harmful effects of fertilizer", "(B) Advantages and disadvantages of liquid fertilizer", "(C) A formula for the production of fertilizer", "(D) Content, form, and effects of fertilizer"], ans: 3 },
-            { q: "The word \"essential\" in line 2 could best be replaced by which of the following?", opts: ["(A) limited", "(B) preferred", "(C) anticipated", "(D) required"], ans: 3 },
+            { q: "The word \"essential\" in line 2 could be replaced by which of the following?", opts: ["(A) limited", "(B) preferred", "(C) anticipated", "(D) required"], ans: 3 },
             { q: "In the formula 3-6-4", opts: ["(A) the content of nitrogen is greater than that of potash", "(B) the content of potash is greater than that of phosphoric acid", "(C) the content of phosphoric acid is less than that of nitrogen", "(D) the content of nitrogen is less than that of phosphoric acid"], ans: 3 },
             { q: "Which of the following has the smallest percentage content in the formula 4-8-2?", opts: ["(A) Nitrogen", "(B) Phosphorus", "(C) Acid", "(D) Potash"], ans: 3 },
             { q: "What is the percentage of nitrogen in a 5-8-7 formula fertilizer?", opts: ["(A) 3 percent", "(B) 5 percent", "(C) 7 percent", "(D) 8 percent"], ans: 1 },
@@ -325,7 +325,6 @@
         ];
 
         const ieltsQuestions = [
-            // --- PASSAGE 1 (Q1 - Q13) ---
             { id: 1, section: "IELTS Academic Reading - Passage 1", audioUrl: "", type: "choice", question: `${ieltsPassage1}<div><span class="font-bold text-amber-700">[Q1 — TRUE / FALSE / NOT GIVEN]</span> Ancient societies were the first to transport harvested ice across oceans for trade.</div>`, options: tfngOpts, answer: 1 },
             { id: 2, section: "IELTS Academic Reading - Passage 1", audioUrl: "", type: "choice", question: `${ieltsPassage1}<div><span class="font-bold text-amber-700">[Q2 — TRUE / FALSE / NOT GIVEN]</span> Most businesspeople initially doubted that Frederic Tudor's 1806 ice shipment would succeed.</div>`, options: tfngOpts, answer: 0 },
             { id: 3, section: "IELTS Academic Reading - Passage 1", audioUrl: "", type: "choice", question: `${ieltsPassage1}<div><span class="font-bold text-amber-700">[Q3 — TRUE / FALSE / NOT GIVEN]</span> Before 1825, uneven ice shapes made efficient storage on vessels difficult.</div>`, options: tfngOpts, answer: 0 },
@@ -339,8 +338,6 @@
             { id: 11, section: "IELTS Academic Reading - Passage 1", audioUrl: "", type: "text", placeholder: "NO MORE THAN TWO WORDS AND/OR A NUMBER", question: `${ieltsPassage1}<div><span class="font-bold text-amber-700">[Q11 — Note Completion]</span> Ice House Construction: Floors were built on an angle and covered with <strong>__________</strong> to drain water.</div>`, acceptedAnswers: ["gravel"] },
             { id: 12, section: "IELTS Academic Reading - Passage 1", audioUrl: "", type: "text", placeholder: "NO MORE THAN TWO WORDS AND/OR A NUMBER", question: `${ieltsPassage1}<div><span class="font-bold text-amber-700">[Q12 — Note Completion]</span> Decline of the Industry: Urban rivers became polluted by industrial waste and <strong>__________</strong>.</div>`, acceptedAnswers: ["sewage runoff", "sewage"] },
             { id: 13, section: "IELTS Academic Reading - Passage 1", audioUrl: "", type: "text", placeholder: "NO MORE THAN TWO WORDS AND/OR A NUMBER", question: `${ieltsPassage1}<div><span class="font-bold text-amber-700">[Q13 — Note Completion]</span> Factories began manufacturing <strong>__________</strong> throughout the year using ammonia compression.</div>`, acceptedAnswers: ["artificial ice"] },
-
-            // --- PASSAGE 2 (Q14 - Q26) ---
             { id: 14, section: "IELTS Academic Reading - Passage 2", audioUrl: "", type: "choice", question: `${ieltsPassage2}<div><span class="font-bold text-amber-700">[Q14 — Paragraph Information (A–G)]</span> An explanation of how young marine organisms use natural sound to find a place to live.</div>`, options: paraOpts, answer: 3 },
             { id: 15, section: "IELTS Academic Reading - Passage 2", audioUrl: "", type: "choice", question: `${ieltsPassage2}<div><span class="font-bold text-amber-700">[Q15 — Paragraph Information (A–G)]</span> A comparison between how quickly sound moves through water versus through the atmosphere.</div>`, options: paraOpts, answer: 0 },
             { id: 16, section: "IELTS Academic Reading - Passage 2", audioUrl: "", type: "choice", question: `${ieltsPassage2}<div><span class="font-bold text-amber-700">[Q16 — Paragraph Information (A–G)]</span> A contrast between noise pollution and other forms of ocean contamination.</div>`, options: paraOpts, answer: 5 },
@@ -354,8 +351,6 @@
             { id: 24, section: "IELTS Academic Reading - Passage 2", audioUrl: "", type: "choice", question: `${ieltsPassage2}<div><span class="font-bold text-amber-700">[Q24 — Multiple Choice]</span> According to Paragraph A, why do marine animals depend primarily on sound rather than sight?</div>`, options: ["A. Marine predators are unable to see in deep water.", "B. Light has limited reach underwater while sound travels efficiently.", "C. Seawater amplifies visual signals only near coral reefs.", "D. Marine species lack the anatomical structures needed for sharp vision."], answer: 1 },
             { id: 25, section: "IELTS Academic Reading - Passage 2", audioUrl: "", type: "choice", question: `${ieltsPassage2}<div><span class="font-bold text-amber-700">[Q25 — Multiple Choice]</span> What did experiments involving damselfish and cod reveal?</div>`, options: ["A. They migrate away from shipping lanes during breeding seasons.", "B. Boat noise increases their vulnerability to predators.", "C. They produce louder alarm calls when vessels pass overhead.", "D. Juvenile fish adapt rapidly to chronic engine noise."], answer: 1 },
             { id: 26, section: "IELTS Academic Reading - Passage 2", audioUrl: "", type: "choice", question: `${ieltsPassage2}<div><span class="font-bold text-amber-700">[Q26 — Multiple Choice]</span> What is mentioned as an added benefit of redesigning ship propellers and hulls?</div>`, options: ["A. Vessels can navigate safely through shallow coral reefs.", "B. Ships require less fuel to operate.", "C. Port authorities waive inspection fees for modified vessels.", "D. Maintenance intervals for engines are doubled."], answer: 1 },
-
-            // --- PASSAGE 3 (Q27 - Q40) ---
             { id: 27, section: "IELTS Academic Reading - Passage 3", audioUrl: "", type: "choice", question: `${ieltsPassage3}<div><span class="font-bold text-amber-700">[Q27 — Multiple Choice]</span> What is the primary premise of Cognitive Load Theory as developed by John Sweller?</div>`, options: ["A. Students learn best when exposed to maximum mental stimulation.", "B. Teaching methods should respect the natural limits of human memory processing.", "C. Long-term memory capacity varies significantly among adult learners.", "D. Traditional classroom lectures are superior to multimedia instruction."], answer: 1 },
             { id: 28, section: "IELTS Academic Reading - Passage 3", audioUrl: "", type: "choice", question: `${ieltsPassage3}<div><span class="font-bold text-amber-700">[Q28 — Multiple Choice]</span> How does Nelson Cowan's research differ from George Miller's earlier findings?</div>`, options: ["A. Cowan concluded that working memory holds fewer new items than Miller estimated.", "B. Cowan proved that long-term memory decays rapidly without constant rehearsal.", "C. Cowan demonstrated that schemas are stored inside working memory.", "D. Cowan argued that working memory capacity increases indefinitely with age."], answer: 0 },
             { id: 29, section: "IELTS Academic Reading - Passage 3", audioUrl: "", type: "choice", question: `${ieltsPassage3}<div><span class="font-bold text-amber-700">[Q29 — Multiple Choice]</span> Why does learning isolated foreign vocabulary impose a low intrinsic load?</div>`, options: ["A. Vocabulary words are always linked to existing native-language schemas.", "B. Individual words do not need to be processed together with other elements.", "C. Spoken words require less auditory processing than written grammar rules.", "D. Memorizing vocabulary relies exclusively on long-term memory."], answer: 1 },
@@ -371,6 +366,233 @@
             { id: 39, section: "IELTS Academic Reading - Passage 3", audioUrl: "", type: "choice", question: `${ieltsPassage3}<div><span class="font-bold text-amber-700">[Q39 — Sentence Ending (A–F)]</span> Reducing extraneous cognitive load...</div>`, options: endOpts, answer: 0 },
             { id: 40, section: "IELTS Academic Reading - Passage 3", audioUrl: "", type: "choice", question: `${ieltsPassage3}<div><span class="font-bold text-amber-700">[Q40 — Sentence Ending (A–F)]</span> Gradually removing instructional scaffolding...</div>`, options: endOpts, answer: 4 }
         ];
+
+        const toeicPart6Texts = {
+            t141_143: `<div class="mb-4 p-4 bg-slate-50 border-l-4 border-emerald-500 rounded-r-xl text-sm font-normal text-slate-700 space-y-1 leading-relaxed">
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Memo (Questions 141–143)</p>
+                <p><strong>To:</strong> All employees | <strong>From:</strong> Parking Services | <strong>Date:</strong> July 10 | <strong>Re:</strong> Parking garage cleaning</p>
+                <p>We would like to advise employees of arrangements that have been made to clean the company parking garage. All indoor parking areas will be closed during the cleaning. <u><strong>(141)</strong></u> will include permit parking spaces, visitor parking spaces, and service vehicle spaces. Vehicle <u><strong>(142)</strong></u> to the parking garage will not be allowed after 6:00 P.M. on Friday, but departures will be possible until the garage is empty. <u><strong>(143)</strong></u> parking will also be available in Lot B and Lot C. During the cleaning, permit holders should use the outdoor parking area located on Sussex Drive West. If you have any questions with regard to this notice, please contact Mike Mallone at extension 3888. Thank you.</p>
+            </div>`,
+            t144_146: `<div class="mb-4 p-4 bg-slate-50 border-l-4 border-emerald-500 rounded-r-xl text-sm font-normal text-slate-700 space-y-1 leading-relaxed">
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Letter (Questions 144–146)</p>
+                <p>Dear Sky Breeze Representative:</p>
+                <p>I am an avid biker and a longtime user of Sky Breeze cycling helmets. Two weeks ago, I noticed that my old Sky Breeze helmet <u><strong>(144)</strong></u> to show signs of wear. In the interest of safety, I immediately went to your company Web site and purchased a new helmet.</p>
+                <p>The day after I received the new helmet in the mail, I saw a tiny crack on the helmet's exterior. I am sure that this damage occurred prior to purchase <u><strong>(145)</strong></u> I have not dropped, thrown, or hit the helmet in any way.</p>
+                <p>According to your warranty policy, Sky Breeze will replace a defective helmet free of charge. I have enclosed the cracked helmet and the payment receipt. Please send the <u><strong>(146)</strong></u> to the address written on the back of the receipt. Thank you for your prompt response to this request. Cordially, Kate Rich</p>
+            </div>`,
+            t147_149: `<div class="mb-4 p-4 bg-slate-50 border-l-4 border-emerald-500 rounded-r-xl text-sm font-normal text-slate-700 space-y-1 leading-relaxed">
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">E-mail (Questions 147–149)</p>
+                <p><strong>To:</strong> Verbotec Employees &lt;staff@verbotecinc.com&gt; | <strong>From:</strong> Stacy Lim &lt;slim@verbotecinc.com&gt; | <strong>Date:</strong> September 20 | <strong>Re:</strong> Position available</p>
+                <p>The <u><strong>(147)</strong></u> job opening will be posted externally on October 1. Employees interested in applying should contact the Human Resources coordinator prior to that date. Please read the full text of the job announcement below.</p>
+                <p><strong>Position:</strong> Human Resources assistant | <strong>Location:</strong> Toronto</p>
+                <p>The Human Resources assistant helps with the <u><strong>(148)</strong></u>, selection, and orientation of new employees. In addition, the assistant is responsible for ensuring that employee databases are <u><strong>(149)</strong></u> maintained.</p>
+            </div>`,
+            t150_152: `<div class="mb-4 p-4 bg-slate-50 border-l-4 border-emerald-500 rounded-r-xl text-sm font-normal text-slate-700 space-y-1 leading-relaxed">
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Article (Questions 150–152)</p>
+                <p><strong>Promising Future for Female Engineers</strong></p>
+                <p>In the past, men dominated the field of engineering in Asia. <u><strong>(150)</strong></u>, however, more women have been entering the profession. According to a survey of Asian universities, 31 percent of students enrolled in engineering courses last year were females, compared to 21 percent ten years ago.</p>
+                <p>Pan Asian Technologies, a semiconductor manufacturing company in Japan, employs over eighty women engineers. Among them is Hiroko Takahashi, who describes herself as <u><strong>(151)</strong></u> "an analytical mind and a strong interest in all aspects of technology." A senior engineer now in her sixth year <u><strong>(152)</strong></u> Pan Asian, Ms. Takahashi heads a team of thirty employees, ten of whom are women. "The professional climate has changed drastically for women engineers over the past decade," says Ms. Takahashi. She is confident that aspiring female engineers can look forward to rewarding careers.</p>
+            </div>`
+        };
+
+        const toeicPart7Texts = {
+            t153_154: `<div class="mb-4 p-4 bg-slate-50 border-l-4 border-emerald-500 rounded-r-xl text-sm font-normal text-slate-700 space-y-2 leading-relaxed">
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">CLEANING SCHEDULE FOR BUILDING B — Monday, May 9 (Questions 153–154)</p>
+                <p><strong>9:00 A.M. – Noon:</strong> Kitchens: Craig (floors 1 and 2) | Meeting Rooms: Mary (floors 1 and 2) | Break Rooms: Amy (floors 1 and 2) | Lobby and Hallway Areas: James (floors 1 and 2).</p>
+                <p><strong>Noon – 1:00 P.M.:</strong> LUNCH BREAK</p>
+                <p><strong>1:00 P.M. – 3:00 P.M.:</strong> Kitchens: James (floor 3) | Meeting Rooms: Amy (floor 3) | Break Rooms: Mary (floor 3) | Lobby and Hallway Areas: Craig (floor 3).</p>
+                <p><strong>3:00 P.M. – 5:00 P.M.:</strong> Kitchens: Craig (floor 4) | Meeting Rooms: Mary (floor 4) | Break Rooms: Amy (floor 4) | Lobby and Hallway Areas: James (floor 4).</p>
+                <p>Cleaning Team Members: Amy Hiam, Craig Morgan, James Smith, Mary Laws. Team Leader: Amy Hiam. Staff Supervisors: Vincent Warren and Dean Jones. Each team member is entitled to a 15-minute morning break and a 10-minute afternoon break in addition to the lunch hour. Breaks must be approved by a team leader or staff supervisor.</p>
+            </div>`,
+            t155_157: `<div class="mb-4 p-4 bg-slate-50 border-l-4 border-emerald-500 rounded-r-xl text-sm font-normal text-slate-700 space-y-2 leading-relaxed">
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">E-mail — Automobile Insurance Policy #35629 (Questions 155–157)</p>
+                <p><strong>From:</strong> Maria Jacobsen | <strong>To:</strong> Rina Evans | <strong>Sent:</strong> June 5 | <strong>Subject:</strong> Automobile Insurance Policy #35629</p>
+                <p>Hello, Rina, Mr. Williams sent me his personal information, which I have pasted into this e-mail. Would you make a copy and put it in the customer's file, please? Thanks, Maria</p>
+                <p>Hello, Ms. Jacobsen, Thanks for getting back to me so quickly. In answer to your questions, I purchased the used car last month on May 7 from the original owner, John Weldon. The car is a four-year-old Festo 645, and it still has the original black paint. I have registered the car and installed the license plates, 2B ON77. I've read through your company's list of policies, and I think I'd like to sign up for the comprehensive insurance. My home phone number is 343-555-3792. I'll have a copy of my driving record faxed to you by next week. In the meantime, please let me know if I need to provide any other information. Thanks for your help, David Williams</p>
+            </div>`,
+            t158_159: `<div class="mb-4 p-4 bg-slate-50 border-l-4 border-emerald-500 rounded-r-xl text-sm font-normal text-slate-700 space-y-2 leading-relaxed">
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">RAMONVILLE TIMES — August 8 (Questions 158–159)</p>
+                <p>The Ramonville Drama Committee (RDC) is now accepting applications for committee membership for the coming year. The RDC produces stage plays at the Ramonville Theater House. Committee responsibilities include arranging actor auditions and performance rehearsals, and selling tickets at the theater box office. Members must have a strong interest in theater and be able to attend committee meetings once a month. The RDC has received much public recognition for its work, including an Exceptional Public Service Award from the mayor's office. If you are interested in joining the RDC, please visit the committee's Web site at www.ramonvilledrama.org to download a membership application. Applications can also be obtained by contacting the committee chair, Yolanda Wang, at 454-555-9878.</p>
+            </div>`,
+            t160_162: `<div class="mb-4 p-4 bg-slate-50 border-l-4 border-emerald-500 rounded-r-xl text-sm font-normal text-slate-700 space-y-2 leading-relaxed">
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Letter — April 29 (Questions 160–162)</p>
+                <p>Martha Simmons, 425 East River Parkway, St. Paul, MN 55112 → Selvac Appliances, Attn.: Customer Service, 8642 Lower Pine Drive, Scranton, PA 18502</p>
+                <p>Dear Customer Service, On April 15 I ordered a Selvac vacuum cleaner (model 12) from your product catalog. I had seen the product advertised on television and had high expectations. However, I have noticed that the vacuum cleaner barely absorbs dust, leaving the carpet unclean. In fact, the product is worse than my old vacuum cleaner, which I bought a couple of years ago for under $50. I am very disappointed with your product. Please contact me as soon as possible and let me know how to return the product and obtain a full refund. You can reach me by phone at 651-555-6323 or at the address above. Enclosed is a copy of the invoice, which shows how much I paid for the vacuum cleaner. I look forward to hearing from you soon. Sincerely, Martha Simmons</p>
+            </div>`,
+            t163_164: `<div class="mb-4 p-4 bg-slate-50 border-l-4 border-emerald-500 rounded-r-xl text-sm font-normal text-slate-700 space-y-2 leading-relaxed">
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">EVALUATION FORM — Conference of Newspaper Reporters (Questions 163–164)</p>
+                <p>Sydney, Australia | The Royal Crenshaw Hotel | July 5 - July 11</p>
+                <p>• Communicating with Politicians: <em>Somewhat Helpful</em><br>• Winning News Photos: <em>Very Helpful</em><br>• Getting the Quote... Every Time: <em>Did Not Attend</em><br>• Developing Story Ideas: <em>Not Helpful</em><br>• Managing your Workload: <em>Did Not Attend</em><br>• Legal Issues in Journalism: <em>Somewhat Helpful</em></p>
+                <p>Comments/Suggestions: The legal issues seminar should be longer. The photography seminar was fantastic! Mark Stephens really knows his job. I'll never look at pictures the same way again.</p>
+            </div>`,
+            t165_168: `<div class="mb-4 p-4 bg-slate-50 border-l-4 border-emerald-500 rounded-r-xl text-sm font-normal text-slate-700 space-y-2 leading-relaxed">
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Garinello Studio — Instruction in Photography (Questions 165–168)</p>
+                <p>Garinello Studio is pleased to offer instruction in photography in three different areas as outlined below. Serious amateurs are invited to join studio owner Steve Garinello for comprehensive, fun lessons in photography. Though class sizes vary, only ONE photographer at a time shoots pictures during each session. Classes are offered Monday through Friday except where noted otherwise.</p>
+                <p><strong>Portrait Session:</strong> Lighting styles, best exposures, posing the sitter, props and backgrounds. Usually four different settings in a session; limited to ten photographers. 7:30 to 10:00 P.M.; £25 per participant.</p>
+                <p><strong>Fashion Session:</strong> Lighting, poses, props, backgrounds, directing a model, techniques to bring out best shots. Typically four different scenes; limited to ten participants. 7:30 to 10:30 P.M.; £28 per participant.</p>
+                <p><strong>Advertising and Still Life Session:</strong> Principles of advertising design, positioning and presentation of the product, models required. Some shots based on actual advertisements created by Steve Garinello, others created to illustrate a technique. Limited to six photographers. 7:00 to 11:00 P.M.; £30 per participant.</p>
+                <p><strong>All-Day Sessions:</strong> Saturdays full-day instruction covering Portrait and Fashion photography. Limited to eight photographers. 9:30 A.M. to 3:00 P.M.; £60 (includes lunch and refreshments).</p>
+            </div>`,
+            t169_171: `<div class="mb-4 p-4 bg-slate-50 border-l-4 border-emerald-500 rounded-r-xl text-sm font-normal text-slate-700 space-y-2 leading-relaxed">
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">INVOICE — The Furniture Connection (Questions 169–171)</p>
+                <p>7865 Jackwa Heights, Kiter, Nebraska 09678-0678 | Date Shipped: October 26 | <strong>Bill To:</strong> Hiram Kay and Associates, 4565 Reinles Street, Creek, Nebraska 09685-0685</p>
+                <p>• 2 armchairs, green @ $175.00 = $350.00<br>• 1 sofa, pink @ $250.00 = $250.00<br>• 1 side table, mahogany @ $85.00 = $85.00<br>Subtotal: $685.00 | Sales Tax (5%): $34.25 | Shipping & Handling: $75.00 | Total Due: $794.25</p>
+                <p>Shipped by Speedy Way Transport, Inc. Damaged merchandise: contact customer support at 1-800-555-7000. Make checks payable to The Furniture Connection; due within 90 days. Questions concerning this invoice: contact Corporate Accounts Office in Baylor, Connecticut (1-800-555-7846) and ask to speak to a finance representative.</p>
+            </div>`,
+            t172_175: `<div class="mb-4 p-4 bg-slate-50 border-l-4 border-emerald-500 rounded-r-xl text-sm font-normal text-slate-700 space-y-2 leading-relaxed">
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Article — Town Meeting to discuss Tunnel Project (Questions 172–175)</p>
+                <p>THE CLARION CITY Council will hold a meeting this week to discuss the proposal to build a tunnel under the Central River. The tunnel would not replace the existing bridge but would relieve traffic congestion on the roads that link downtown Clarion to suburbs on the south side of the river. Yanco Builders, seen as the firm likely to be given the building contract, has been working with council members ever since preliminary studies of the tunnel project began. A spokesperson for Yanco, Donald Young, stated, "This tunnel will have a tremendous impact on the people of Clarion. Traffic conditions will improve; noise pollution will be reduced, and the struggling downtown shops and restaurants will see a growth in business. If people in the suburbs can get downtown more easily, they will go there for their shopping and entertainment."</p>
+                <p>Some opponents of the tunnel project question whether the tunnel will actually reduce traffic jams. A citizens group calling itself Responsible Traffic Solutions (RTS) has been pushing for a temporary delay in the project so that further studies can be conducted. RTS, which has requested a meeting with city council members, believes that the city's shortage of public transportation might be a more important issue to address when considering how to reduce traffic on the bridge. The group has also expressed concern over the loss of green space along the river. Says an RTS spokesperson, "To take away the little green space the city has would be harmful to plant and animal species that live along the southern edge of the city and would take away from the natural charm of the area."</p>
+            </div>`,
+            t176_180: `<div class="mb-4 p-4 bg-slate-50 border-l-4 border-emerald-500 rounded-r-xl text-sm font-normal text-slate-700 space-y-2 leading-relaxed">
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Article — Classy Shopping Bags Winning Customers (Questions 176–180)</p>
+                <p>Consumers' excessive use of hard-to-recycle plastic bags is harmful to the environment. Supermarkets have used many tactics to encourage their customers not to use these plastic bags. Some try charging extra for each bag used or offering paper bags instead, but these methods are far from perfect. Charging for a plastic bag can have the effect of driving customers to a competing supermarket. Paper bags are expensive to make, so they are less viable than even low-quality plastic bags. Many supermarkets offer a small discount in return for not using a plastic bag, and still others sell reusable cloth sacks that customers can bring back every time they come shopping. But the availability of cloth bags has done little to reduce the use of plastic disposables.</p>
+                <p>Marketing experts at Ipanerra Supermarkets Company believe cloth bags would be more successful if they were more fashionable. According to them, it is hard to blame customers for not buying a durable cloth carryall, even a cheap one, if it doesn't have a catchy design, and if all it features is a company logo.</p>
+                <p>To address this problem, Ipanerra hired a team of designers to make its cloth bags more colorful than those available at other supermarkets. Rather than sporting company logos, Ipanerra bags feature pictures of animals, drawings of famous buildings, and cartoon figures commissioned for this purpose. The result? Not only is there considerable demand for the bags but they also attract attention in the street, which means free advertising for the supermarket. The bags are easily associated with the supermarket chain even without the logos, which Ipanerra removed from both its cloth and plastic bags. The success has prompted the company to consider designing smaller sacks suited for younger customers, a logical next step for a supermarket chain targeting children.</p>
+            </div>`,
+            t181_185: `<div class="mb-4 p-4 bg-slate-50 border-l-4 border-emerald-500 rounded-r-xl text-sm font-normal text-slate-700 space-y-2 leading-relaxed">
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Notice & Letter — Obtaining Certified Vital Records (Questions 181–185)</p>
+                <p><strong>Notice:</strong> Apply in person or by mail for certified copies of vital records (birth certificates, marriage licenses, health records). No phone, fax, or Web site applications. Include: Name, Address, Type of record requested, and Passport, government ID card, or other photo identification (photocopies acceptable). Charge is $15.00 per copy (checks, money orders, credit cards).<br>• <strong>In Person:</strong> 5 East Amber Street, Room 115. Open 8:00 A.M. to 4:30 P.M. Mon–Wed; 8:00 A.M. to 5:30 P.M. Thu; 8:00 A.M. to 4:00 P.M. Fri.<br>• <strong>By Mail:</strong> Vital Records, P.O. Box 349, Madison, WI 53702 (include stamped business-size envelope; normally mailed within 14 business days). Expedited service (within 24 hours): additional $10 charge = $25 total per copy; mail to Vital Records-Rush Service, P.O. Box 567, Madison, WI 53702.</p>
+                <p><strong>Letter (from 2235 Meyer Way, Appleton, WI 52206):</strong> Requesting a certified copy of a marriage license issued last month in Milwaukee County to John Allen Heinrich and Elizabeth Ann Miller. Enclosed: check for $25 and copy of passport. Mail to John Heinrich, 2235 Meyer Way, Appleton, WI 52206. Signed: John Heinrich.</p>
+            </div>`,
+            t186_190: `<div class="mb-4 p-4 bg-slate-50 border-l-4 border-emerald-500 rounded-r-xl text-sm font-normal text-slate-700 space-y-2 leading-relaxed">
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Newspaper Articles — Cezanta Air Strategy (Questions 186–190)</p>
+                <p><strong>Article 1 (Cezanta's Move):</strong> Atlanta-based Cezanta Air, the nation's number four airline, announced it will cut domestic airfares significantly (no more than $300 one-way economy or $500 one-way first-class), reduce ticketing fees, and eliminate several less-traveled routes at the end of this year to increase customer base and market share. Also planning to update airplanes' interiors and redesign flight attendants' uniforms.</p>
+                <p><strong>Article 2 (Will New Airline Strategy Fly? by Ken Daly):</strong> Faced with weak revenues, rising labor costs, aggressive pricing from small, discount competitors, and high fuel costs (~40% of operating expenses), major air carriers have struggled. Cezanta cut ticket prices by nearly 50%, yet most other large airlines will probably cut prices to follow suit, and some analysts expect Cezanta's revenues to fall next year. After December, consumers flying out of Buford Valley will no longer be able to take advantage of Cezanta's price cuts.</p>
+            </div>`,
+            t191_195: `<div class="mb-4 p-4 bg-slate-50 border-l-4 border-emerald-500 rounded-r-xl text-sm font-normal text-slate-700 space-y-2 leading-relaxed">
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Article & Table — The Starfish Water Park (Questions 191–195)</p>
+                <p>The Starfish Water Park is a major attraction in the sea resort town of Zopot. Inaugurated last May, word of mouth generated enough interest that owners skipped expensive advertising campaigns (unlike facilities often promoted by TV celebrities). Construction began in October two years ago. Owners worried the pool was too close to the beach, and visitors were fewer in August when tourists swam in the sea. December was a record-breaking month when outdoor temperatures dropped and families waited in half-hour lines to enter. Tickets range from $8 to $20 by time of day; general admission covers all sections except the sauna area (+$5).</p>
+                <p><strong>Facilities:</strong> Wave Section (two indoor pools with artificial waves: Lagoon Splash and Vertigo Falls, each up to 3m deep, plus three long slides) | Green Section (glass-roofed saltwater pool, Bermuda Tide, with realistic artificial beach) | Blue Section (Misty Baths, open-air pool with heated water) | Sun Section (seven different sauna rooms).</p>
+            </div>`,
+            t196_200: `<div class="mb-4 p-4 bg-slate-50 border-l-4 border-emerald-500 rounded-r-xl text-sm font-normal text-slate-700 space-y-2 leading-relaxed">
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Letters — Mid-City Savings Bank (Questions 196–200)</p>
+                <p><strong>April 14 (from Susan Young):</strong> Asking why her bank account was charged a $30 service fee on April 1 when she always maintains at least $500 per her account terms, the first fee in five years.</p>
+                <p><strong>April 15 (from Mark Aubrey, Assistant Vice President, Customer Relations):</strong> As of April 1, the minimum balance requirement changed to $1,000, and accounts below $1,000 were automatically charged a service fee (announced in early February and early March). Because Ms. Young is a long-time customer, the bank will waive this month's fee and issue a credit for the amount charged; maintain at least the minimum balance each month to avoid future charges.</p>
+            </div>`
+        };
+
+        const toeicReadingQuestions = [
+            // PART 5 (101 - 140)
+            { q: "The travel agency will make your travel ------- and send your tickets to the office by the end of the week.", opts: ["(A) release", "(B) experiences", "(C) reservations", "(D) diagram"], ans: 2 },
+            { q: "Dr. Viella Diop is best known for her ------- contributions to the field of physics.", opts: ["(A) signify", "(B) significance", "(C) significant", "(D) significantly"], ans: 2 },
+            { q: "Because of the severe weather, Mr. Kim asked if ------- could leave the office a little earlier than usual.", opts: ["(A) he", "(B) him", "(C) himself", "(D) his"], ans: 0 },
+            { q: "If you ------- additional assistance, please do not hesitate to contact us.", opts: ["(A) to require", "(B) requiring", "(C) require", "(D) requires"], ans: 2 },
+            { q: "The Smithson Bank is well-known for the ------- welcome that it extends to all new employees.", opts: ["(A) warm", "(B) warmth", "(C) warmly", "(D) warmed"], ans: 0 },
+            { q: "Either the organization's sponsors will pay for the building addition ------- we will have to raise the money ourselves.", opts: ["(A) or", "(B) but", "(C) and", "(D) nor"], ans: 0 },
+            { q: "Our recruiter will be traveling to several universities to interview graduating students for ------- in our marketing department.", opts: ["(A) occupation", "(B) positions", "(C) performance", "(D) talents"], ans: 1 },
+            { q: "The Fountainview Hotel has rooms available for anyone who plans on ------- in Detroit during the annual conference.", opts: ["(A) stay", "(B) to stay", "(C) staying", "(D) stayed"], ans: 2 },
+            { q: "Please ------- your supervisor as soon as possible in the event of a machinery failure.", opts: ["(A) announce", "(B) express", "(C) declare", "(D) notify"], ans: 3 },
+            { q: "The All-Bright safety vest is designed ------- bikers who travel at night.", opts: ["(A) for", "(B) of", "(C) among", "(D) from"], ans: 0 },
+            { q: "The two companies are now ------- the price Luco Ltd. will pay Gnose for the property in Quebec.", opts: ["(A) negotiate", "(B) negotiating", "(C) negotiation", "(D) negotiated"], ans: 1 },
+            { q: "------- having several years of experience in management, Pedro Castillo did not get the promotion for which he applied.", opts: ["(A) In spite of", "(B) Unless", "(C) Regardless", "(D) Even so"], ans: 0 },
+            { q: "------- the past twenty years, Premium Telecom has rewarded all of its employees with a generous vacation package.", opts: ["(A) From", "(B) Before", "(C) For", "(D) After"], ans: 2 },
+            { q: "Students ------- present a valid identification card can obtain a ten percent discount on tickets to all musical performances.", opts: ["(A) whoever", "(B) whose", "(C) whom", "(D) who"], ans: 3 },
+            { q: "The manufacturer recommends machine-drying at low temperatures; high temperatures may result in excessive shrinkage and shorten the life of a -------.", opts: ["(A) garment", "(B) clothing", "(C) fabrication", "(D) fitting"], ans: 0 },
+            { q: "We will be hiring five part-time employees to ------- staff in the operations department.", opts: ["(A) assist", "(B) assists", "(C) assisting", "(D) assisted"], ans: 0 },
+            { q: "Because of rush-hour congestion in Farmington, several large corporations are implementing ------- work-hour programs.", opts: ["(A) submissive", "(B) inclusive", "(C) tangible", "(D) flexible"], ans: 3 },
+            { q: "After ------- years of performing for live audiences, stage director Kenneth Ogozi is glad to be working behind the scenes again.", opts: ["(A) all", "(B) many", "(C) much", "(D) every"], ans: 1 },
+            { q: "Dairy exports ------- for only five percent of the country's total agricultural sales.", opts: ["(A) assign", "(B) account", "(C) charge", "(D) contribute"], ans: 1 },
+            { q: "A local steel manufacturing ------- has purchased the riverfront lot in order to increase its production capacity.", opts: ["(A) facilitate", "(B) facilitating", "(C) facility", "(D) facilitation"], ans: 2 },
+            { q: "Although the graphics department ------- acquired a color printer, it has already submitted a request for another one.", opts: ["(A) highly", "(B) usually", "(C) recently", "(D) entirely"], ans: 2 },
+            { q: "This exciting new product is ------- of the new software applications that our developers are working on.", opts: ["(A) represents", "(B) representative", "(C) representing", "(D) representation"], ans: 1 },
+            { q: "All Gruner Corporation employees will be invited to the holiday ------- scheduled for next Friday.", opts: ["(A) management", "(B) attendance", "(C) celebration", "(D) circumstance"], ans: 2 },
+            { q: "Great Hope is Toshi Raymond's most inventive stage production -------.", opts: ["(A) yet", "(B) only", "(C) once", "(D) when"], ans: 0 },
+            { q: "The company is confident that its new spokesman will be effective ------- attracting customers within the 18-to-49-year-old demographic.", opts: ["(A) between", "(B) in", "(C) to", "(D) around"], ans: 1 },
+            { q: "When you ------- your loan application, please remember to sign and date the last page.", opts: ["(A) completed", "(B) had completed", "(C) are completing", "(D) were completing"], ans: 2 },
+            { q: "Customers need not pay for shipping because it is ------- in the total price of the item.", opts: ["(A) earned", "(B) balanced", "(C) checked", "(D) included"], ans: 3 },
+            { q: "Both financial advisors recommend investing in pharmaceutical companies, although Paul Laurinen is suggesting a wider ------- of stocks.", opts: ["(A) select", "(B) selected", "(C) selection", "(D) selective"], ans: 2 },
+            { q: "Water service in the building will be temporarily interrupted ------- city maintenance workers repair the fire hydrants.", opts: ["(A) during", "(B) as far as", "(C) now", "(D) while"], ans: 3 },
+            { q: "When you are finished analyzing the survey data, please give ------- copy of the report to Ms. Chin so she can review it.", opts: ["(A) you", "(B) your", "(C) yourself", "(D) yours"], ans: 1 },
+            { q: "The figures ------- in this estimate are approximate costs and are subject to adjustment at the date of final settlement.", opts: ["(A) disposed", "(B) provided", "(C) solved", "(D) handed"], ans: 1 },
+            { q: "Most of our visitors find the information they need here in the main office, though we do ------- receive requests for records that are housed off-site.", opts: ["(A) period", "(B) periodical", "(C) periodically", "(D) periodic"], ans: 2 },
+            { q: "Many analysts attribute Kramar Industries' ------- success to its state-of-the-art research department.", opts: ["(A) phenomenon", "(B) phenomena", "(C) phenomenally", "(D) phenomenal"], ans: 3 },
+            { q: "The auditors' report indicates that the firm should ------- its manufacturing division.", opts: ["(A) expand", "(B) discover", "(C) excel", "(D) devise"], ans: 0 },
+            { q: "Since the closing of the community theater, many Corana residents have become strong ------- of public funding for the arts.", opts: ["(A) supportive", "(B) supporters", "(C) supporting", "(D) support"], ans: 1 },
+            { q: "As a security measure, employees of Kramnick Corporation are encouraged to change their computer passwords -------.", opts: ["(A) frequently", "(B) incidentally", "(C) honestly", "(D) relatively"], ans: 0 },
+            { q: "Construction on the bridge ------- the two cities has progressed more rapidly than anticipated.", opts: ["(A) was to link", "(B) linking", "(C) linked", "(D) will be linked"], ans: 1 },
+            { q: "To attract applicants who ------- might not be interested, Phantom Chemical Laboratories is offering each new hire a relocation allowance.", opts: ["(A) otherwise", "(B) except", "(C) whether", "(D) besides"], ans: 0 },
+            { q: "Agricomp plans to spend $54 million ------- the next six years to build laboratories near its headquarters.", opts: ["(A) over", "(B) down", "(C) along", "(D) about"], ans: 0 },
+            { q: "Mr. Granger began his speech by thanking Mr. Takase, who has been teaching him Japanese ------- his arrival in Tokyo.", opts: ["(A) since", "(B) at", "(C) to", "(D) when"], ans: 0 },
+
+            // PART 6 (141 - 152)
+            { passage: toeicPart6Texts.t141_143, q: "Select the best choice for blank (141).", opts: ["(A) Any", "(B) This", "(C) She", "(D) What"], ans: 1 },
+            { passage: toeicPart6Texts.t141_143, q: "Select the best choice for blank (142).", opts: ["(A) permission", "(B) access", "(C) opening", "(D) inclusion"], ans: 1 },
+            { passage: toeicPart6Texts.t141_143, q: "Select the best choice for blank (143).", opts: ["(A) Consequent", "(B) Replaceable", "(C) Alternative", "(D) Capable"], ans: 2 },
+            { passage: toeicPart6Texts.t144_146, q: "Select the best choice for blank (144).", opts: ["(A) starts", "(B) was starting", "(C) will start", "(D) have started"], ans: 1 },
+            { passage: toeicPart6Texts.t144_146, q: "Select the best choice for blank (145).", opts: ["(A) as", "(B) although", "(C) so", "(D) but"], ans: 0 },
+            { passage: toeicPart6Texts.t144_146, q: "Select the best choice for blank (146).", opts: ["(A) replacement", "(B) contract", "(C) prize", "(D) guarantee"], ans: 0 },
+            { passage: toeicPart6Texts.t147_149, q: "Select the best choice for blank (147).", opts: ["(A) destined", "(B) indicating", "(C) following", "(D) extended"], ans: 2 },
+            { passage: toeicPart6Texts.t147_149, q: "Select the best choice for blank (148).", opts: ["(A) recruitment", "(B) recruiter", "(C) recruits", "(D) recruit"], ans: 0 },
+            { passage: toeicPart6Texts.t147_149, q: "Select the best choice for blank (149).", opts: ["(A) accurate", "(B) accuracy", "(C) accurately", "(D) more accurate"], ans: 2 },
+            { passage: toeicPart6Texts.t150_152, q: "Select the best choice for blank (150).", opts: ["(A) Recently", "(B) Locally", "(C) Historically", "(D) Occasionally"], ans: 0 },
+            { passage: toeicPart6Texts.t150_152, q: "Select the best choice for blank (151).", opts: ["(A) has", "(B) have had", "(C) having", "(D) to have"], ans: 2 },
+            { passage: toeicPart6Texts.t150_152, q: "Select the best choice for blank (152).", opts: ["(A) of", "(B) into", "(C) by", "(D) at"], ans: 3 },
+
+            // PART 7 (153 - 200)
+            { passage: toeicPart7Texts.t153_154, q: "What area is James responsible for cleaning between 1:00 P.M. and 3:00 P.M.?", opts: ["(A) The second floor break rooms", "(B) The first floor meeting rooms", "(C) The fourth floor hallways", "(D) The third floor kitchens"], ans: 3 },
+            { passage: toeicPart7Texts.t153_154, q: "Who is NOT authorized to approve a break?", opts: ["(A) Vincent Warren", "(B) Craig Morgan", "(C) Amy Hiam", "(D) Dean Jones"], ans: 1 },
+            { passage: toeicPart7Texts.t155_157, q: "What does Ms. Jacobsen ask Ms. Evans to do?", opts: ["(A) File information about a customer", "(B) Provide a customer with a price quote", "(C) Contact a customer about a new policy", "(D) Compose an e-mail message to a customer"], ans: 0 },
+            { passage: toeicPart7Texts.t155_157, q: "What information about the car is NOT given?", opts: ["(A) Its color", "(B) Its license plate number", "(C) Its price", "(D) Its purchase date"], ans: 2 },
+            { passage: toeicPart7Texts.t155_157, q: "Who was the first owner of the car?", opts: ["(A) Rina Evans", "(B) Maria Jacobsen", "(C) David Williams", "(D) John Weldon"], ans: 3 },
+            { passage: toeicPart7Texts.t158_159, q: "What is the purpose of this article?", opts: ["(A) To announce an awards contest", "(B) To advertise auditions", "(C) To publicize a theater event", "(D) To recruit committee members"], ans: 3 },
+            { passage: toeicPart7Texts.t158_159, q: "How can people obtain more information about RDC?", opts: ["(A) By visiting the mayor's office", "(B) By calling Yolanda Wang", "(C) By e-mailing the Ramonville Times", "(D) By attending an August meeting"], ans: 1 },
+            { passage: toeicPart7Texts.t160_162, q: "What is the purpose of the letter?", opts: ["(A) To make a complaint", "(B) To inquire about a discount", "(C) To request repair services", "(D) To place an order"], ans: 0 },
+            { passage: toeicPart7Texts.t160_162, q: "What can NOT be inferred from the letter?", opts: ["(A) Selvac model 12 is a poor-quality product.", "(B) Martha Simmons expects a quick response.", "(C) Martha Simmons used to work for Selvac.", "(D) Selvac advertises its products on television."], ans: 2 },
+            { passage: toeicPart7Texts.t160_162, q: "What is enclosed with the letter?", opts: ["(A) A product order form", "(B) A copy of the warranty", "(C) A return envelope", "(D) A proof of purchase"], ans: 3 },
+            { passage: toeicPart7Texts.t163_164, q: "What seminar did the evaluator find least helpful?", opts: ["(A) Developing Story Ideas", "(B) Winning News Photos", "(C) Communicating with Politicians", "(D) Legal Issues in Journalism"], ans: 0 },
+            { passage: toeicPart7Texts.t163_164, q: "What most likely is Mark Stephens' occupation?", opts: ["(A) History teacher", "(B) Politician", "(C) Hotel manager", "(D) Photographer"], ans: 3 },
+            { passage: toeicPart7Texts.t165_168, q: "For whom is the instruction intended?", opts: ["(A) People who want to have their photographs taken", "(B) Professional photographers who are preparing exhibits", "(C) People who want to learn about photography", "(D) Models who are trying to expand their portfolios"], ans: 2 },
+            { passage: toeicPart7Texts.t165_168, q: "How many scenes are included in a fashion session?", opts: ["(A) 1", "(B) 4", "(C) 6", "(D) 10"], ans: 1 },
+            { passage: toeicPart7Texts.t165_168, q: "What is NOT mentioned as a topic in the advertising session?", opts: ["(A) Product presentation", "(B) Design principles", "(C) Model placement", "(D) Camera selection"], ans: 3 },
+            { passage: toeicPart7Texts.t165_168, q: "In what session is the studio owner's work used?", opts: ["(A) Portrait", "(B) Fashion", "(C) Advertising", "(D) All-day"], ans: 2 },
+            { passage: toeicPart7Texts.t169_171, q: "Who is responsible for making the payment?", opts: ["(A) Speedy Way Transport", "(B) The Furniture Connection", "(C) Hiram Kay and Associates", "(D) The Corporate Accounts Office"], ans: 2 },
+            { passage: toeicPart7Texts.t169_171, q: "How much did it cost to ship the merchandise?", opts: ["(A) $34.25", "(B) $75.00", "(C) $250.00", "(D) $685.00"], ans: 1 },
+            { passage: toeicPart7Texts.t169_171, q: "What should the customer do if there are questions about the invoice?", opts: ["(A) E-mail the seller within 90 days", "(B) Contact the customer-support office", "(C) Fax the seller a copy of the invoice", "(D) Call a finance representative"], ans: 3 },
+            { passage: toeicPart7Texts.t172_175, q: "What is true about the city council?", opts: ["(A) It has voted to approve the tunnel project.", "(B) It has been working with Yanco Builders.", "(C) It plans to build more shops and restaurants.", "(D) It has met with the leaders of RTS."], ans: 1 },
+            { passage: toeicPart7Texts.t172_175, q: "What did Mr. Young say about the tunnel project?", opts: ["(A) It will be completed later than expected.", "(B) It will create more jobs in the suburbs.", "(C) It will replace the existing bridge.", "(D) It will be good for the downtown economy."], ans: 3 },
+            { passage: toeicPart7Texts.t172_175, q: "Why has RTS asked that the project be delayed?", opts: ["(A) It wants citizens to vote on the project.", "(B) It wants to extend the tunnel to a neighboring town.", "(C) It wants more studies to be done.", "(D) It wants a different company to build the tunnel."], ans: 2 },
+            { passage: toeicPart7Texts.t172_175, q: "What is NOT stated about the city of Clarion?", opts: ["(A) Its shops have recently seen a growth in business.", "(B) Traffic is a problem between downtown and the suburbs.", "(C) Its public transportation system is insufficient.", "(D) Its green space is very limited."], ans: 0 },
+            { passage: toeicPart7Texts.t176_180, q: "What method of reducing the use of plastic bags is NOT mentioned?", opts: ["(A) Introducing extra charges for plastic bags", "(B) Providing customers with other kinds of bags", "(C) Offering a discount for not using plastic bags", "(D) Publicizing the harmful effects of using plastic bags"], ans: 3 },
+            { passage: toeicPart7Texts.t176_180, q: "According to the article, why are paper bags not a good alternative?", opts: ["(A) It is difficult to recycle them.", "(B) They contain harmful substances.", "(C) It costs a lot to produce them.", "(D) They are generally of low quality."], ans: 2 },
+            { passage: toeicPart7Texts.t176_180, q: "What is the disadvantage of many supermarkets' cloth bags?", opts: ["(A) Their durability", "(B) Their appearance", "(C) Their cost", "(D) Their size"], ans: 1 },
+            { passage: toeicPart7Texts.t176_180, q: "What did Ipanerra stop printing on its bags?", opts: ["(A) Pictures of animals", "(B) Company logos", "(C) Drawings of buildings", "(D) Cartoon figures"], ans: 1 },
+            { passage: toeicPart7Texts.t176_180, q: "What does Ipanerra plan to do next?", opts: ["(A) Offer bags for children", "(B) Reduce the price of its cloth bags", "(C) Advertise its bags in the media", "(D) Increase the size of its cloth bags"], ans: 0 },
+            { passage: toeicPart7Texts.t181_185, q: "What is the main purpose of the notice?", opts: ["(A) To announce a recent price increase", "(B) To provide directions to an office", "(C) To explain how to obtain certain official records", "(D) To describe a new government facility"], ans: 2 },
+            { passage: toeicPart7Texts.t181_185, q: "What information must accompany each request?", opts: ["(A) Identification that includes a photograph", "(B) Two copies of recent tax returns", "(C) The applicant's telephone number", "(D) A letter written on business stationery"], ans: 0 },
+            { passage: toeicPart7Texts.t181_185, q: "On what day does the Vital Records Office close at 5:30?", opts: ["(A) Monday", "(B) Tuesday", "(C) Wednesday", "(D) Thursday"], ans: 3 },
+            { passage: toeicPart7Texts.t181_185, q: "What does John Heinrich request a copy of?", opts: ["(A) A birth certificate", "(B) A marriage license", "(C) A passport", "(D) A health record"], ans: 1 },
+            { passage: toeicPart7Texts.t181_185, q: "Why does John Heinrich enclose a check for $25?", opts: ["(A) He wants two copies of a document.", "(B) He is requesting a very old record.", "(C) He is asking to have his records sent to an overseas address.", "(D) He wants to receive a document quickly."], ans: 3 },
+            { passage: toeicPart7Texts.t186_190, q: "What is suggested about the airline industry?", opts: ["(A) Operating costs have recently gone down.", "(B) Smaller airlines often offer very low prices.", "(C) Ticketing fees will be eliminated.", "(D) Airlines have increased the amount spent on advertising."], ans: 1 },
+            { passage: toeicPart7Texts.t186_190, q: "What does Cezanta Air plan to do?", opts: ["(A) Reduce the number of its international flights", "(B) Expand its service on less-traveled routes", "(C) Eliminate business-class and first-class seating", "(D) Modernize the inside of its aircraft"], ans: 3 },
+            { passage: toeicPart7Texts.t186_190, q: "What does Mr. Daly suggest?", opts: ["(A) Other airlines will try to match Cezanta's prices.", "(B) Smaller airlines will be bought by their larger competitors.", "(C) Cezanta's revenues will increase right away.", "(D) Passengers' opinions influence aircraft design."], ans: 0 },
+            { passage: toeicPart7Texts.t186_190, q: "According to analysts, what is the industry's greatest challenge?", opts: ["(A) Outdated equipment", "(B) Rising fuel costs", "(C) Customer satisfaction", "(D) Improving safety"], ans: 1 },
+            { passage: toeicPart7Texts.t186_190, q: "What can be inferred about Buford Valley?", opts: ["(A) It is close to Atlanta.", "(B) It is the site of a new airport.", "(C) Cezanta will move its headquarters there.", "(D) Cezanta will not fly there next year."], ans: 3 },
+            { passage: toeicPart7Texts.t191_195, q: "What does the article imply about the opening day of the water park?", opts: ["(A) It did not generate much interest.", "(B) It was not advertised on television.", "(C) It had to be postponed by one month.", "(D) It was attended by celebrities."], ans: 1 },
+            { passage: toeicPart7Texts.t191_195, q: "What were people concerned about regarding the water park?", opts: ["(A) The choice of location", "(B) The cost of construction", "(C) The building design", "(D) The safety code"], ans: 0 },
+            { passage: toeicPart7Texts.t191_195, q: "When did the water park receive the most visitors?", opts: ["(A) In May", "(B) In August", "(C) In October", "(D) In December"], ans: 3 },
+            { passage: toeicPart7Texts.t191_195, q: "Which pool is located outdoors?", opts: ["(A) The Vertigo Falls", "(B) The Lagoon Splash", "(C) The Bermuda Tide", "(D) The Misty Baths"], ans: 3 },
+            { passage: toeicPart7Texts.t191_195, q: "For which section of the water park is there an extra charge?", opts: ["(A) The Wave Section", "(B) The Green Section", "(C) The Blue Section", "(D) The Sun Section"], ans: 3 },
+            { passage: toeicPart7Texts.t196_200, q: "Why did Ms. Young write to the bank?", opts: ["(A) To inquire about an unexplained deposit", "(B) To close an account", "(C) To ask about a fee", "(D) To transfer $500 into an account"], ans: 2 },
+            { passage: toeicPart7Texts.t196_200, q: "In the first letter, the word \"terms\" in paragraph 1, line 2, is closest in meaning to", opts: ["(A) conditions", "(B) expressions", "(C) agreements", "(D) periods"], ans: 0 },
+            { passage: toeicPart7Texts.t196_200, q: "What must customers do to avoid a service charge?", opts: ["(A) Make less than thirty withdrawals a year", "(B) Keep a minimum sum of money in the account", "(C) Maintain the account for at least five years", "(D) Have more than one account at the bank"], ans: 1 },
+            { passage: toeicPart7Texts.t196_200, q: "How much will be credited to Ms. Young's account?", opts: ["(A) $1000", "(B) $500", "(C) $30", "(D) $15"], ans: 2 },
+            { passage: toeicPart7Texts.t196_200, q: "What action did Mark Aubrey take?", opts: ["(A) He asked a supervisor for assistance.", "(B) He requested a meeting.", "(C) He closed an account.", "(D) He canceled a charge."], ans: 3 }
+        ].map((item, idx) => {
+            const qNum = idx + 101;
+            const partLabel = qNum <= 140 ? "TOEIC - Reading Part 5" : qNum <= 152 ? "TOEIC - Reading Part 6" : "TOEIC - Reading Part 7";
+            const passageHtml = item.passage
+                ? `<div class="mb-4 p-4 bg-slate-50 border-l-4 border-emerald-500 rounded-r-xl text-sm font-normal text-slate-700 leading-relaxed max-h-64 overflow-y-auto">${item.passage.replace(/^<div[^>]*>|<\/div>$/g, '')}</div>`
+                : "";
+            return {
+                id: qNum,
+                section: partLabel,
+                audioUrl: "",
+                question: `${passageHtml}<div><span class="font-bold text-emerald-700">[Q${qNum}]</span> ${item.q}</div>`,
+                options: item.opts,
+                answer: item.ans
+            };
+        });
 
         const testBank = {
             toefl: [
@@ -562,7 +784,10 @@
                 { id: 97, section: "TOEIC - Listening Part 4", audioUrl: AUDIO_TOEIC, question: "According to the report, what is a benefit of working at Waynard Laboratories?", options: ["It has access to new medical treatments.", "It offers opportunities to exercise at work.", "It has modern laboratories for research.", "It pays employees to take work-related classes."], answer: 1 },
                 { id: 98, section: "TOEIC - Listening Part 4", audioUrl: AUDIO_TOEIC, question: "On what day does this talk likely take place?", options: ["Monday", "Wednesday", "Friday", "Saturday"], answer: 2 },
                 { id: 99, section: "TOEIC - Listening Part 4", audioUrl: AUDIO_TOEIC, question: "What did Julius like about the GT Telecom Web site?", options: ["It is easy to get from page to page.", "The company logo appears frequently.", "Customers can pay their bills online.", "It contains the company's address."], answer: 0 },
-                { id: 100, section: "TOEIC - Listening Part 4", audioUrl: AUDIO_TOEIC, question: "What will be added to the GT Telecom Web site?", options: ["More pictures of GT products", "Features for managing accounts online", "Photos of a celebrity spokesperson", "Product reviews from GT customers"], answer: 3 }
+                { id: 100, section: "TOEIC - Listening Part 4", audioUrl: AUDIO_TOEIC, question: "What will be added to the GT Telecom Web site?", options: ["More pictures of GT products", "Features for managing accounts online", "Photos of a celebrity spokesperson", "Product reviews from GT customers"], answer: 3 },
+
+                // --- PART 5, 6 & 7: READING TEST (Soal 101 - 200) ---
+                ...toeicReadingQuestions
             ],
             ielts: ieltsQuestions
         };
@@ -614,7 +839,7 @@
 
             currentQuestionIndex = 0;
             userAnswers = {};
-            timeLeft = type === 'ielts' ? 60 * 60 : 45 * 60;
+            timeLeft = type === 'ielts' ? 60 * 60 : type === 'toeic' ? 120 * 60 : 45 * 60;
 
             document.getElementById('header-subtitle').textContent = `${participantData.name} (${participantData.institution})`;
 
@@ -661,7 +886,6 @@
             let progress = ((currentQuestionIndex + 1) / currentQuestions.length) * 100;
             document.getElementById('progress-bar').style.width = `${progress}%`;
 
-            // Sinkronisasi pemutar audio otomatis per bagian
             let masterAudioContainer = document.getElementById('master-audio-container');
             let masterAudio = document.getElementById('master-audio-player');
             let audioPartTag = document.getElementById('audio-part-tag');
@@ -761,7 +985,7 @@
             document.getElementById('result-screen').classList.remove('hidden');
             document.getElementById('timer-box').classList.add('hidden');
             
-            let labelMap = { toefl: 'Simulasi TOEFL PBT Model Test', toeic: 'Simulasi TOEIC', ielts: 'Simulasi IELTS Academic Reading' };
+            let labelMap = { toefl: 'Simulasi TOEFL PBT Model Test', toeic: 'Simulasi TOEIC Listening & Reading', ielts: 'Simulasi IELTS Academic Reading' };
             document.getElementById('result-category').textContent = labelMap[currentTestType];
             document.getElementById('res-name').textContent = participantData.name;
             document.getElementById('res-inst').textContent = participantData.institution;
