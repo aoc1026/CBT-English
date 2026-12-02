@@ -28,7 +28,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                 </svg>
                 <span class="text-sm text-slate-300">Waktu:</span>
-                <span id="time-remaining" class="font-mono font-bold text-amber-400 text-lg">45:00</span>
+                <span id="time-remaining" class="font-mono font-bold text-amber-400 text-lg">60:00</span>
             </div>
         </div>
     </header>
@@ -74,7 +74,7 @@
                 <button onclick="startTest('ielts')" class="bg-amber-50 hover:bg-amber-100 border-2 border-amber-500 text-amber-700 p-4 rounded-xl shadow-sm transition text-left group flex flex-col justify-between">
                     <div>
                         <div class="text-base font-bold mb-1 group-hover:translate-x-1 transition">IELTS ➔</div>
-                        <p class="text-[11px] text-slate-600">Academic Listening & Reading.</p>
+                        <p class="text-[11px] text-slate-600">Academic Reading (40 Questions, 3 Passages).</p>
                     </div>
                 </button>
             </div>
@@ -116,12 +116,12 @@
             <div class="bg-white rounded-2xl shadow-xl p-6 md:p-8 space-y-6">
                 <!-- Question Text -->
                 <div>
-                    <h3 id="question-text" class="text-lg md:text-xl font-semibold text-slate-800 leading-relaxed">
+                    <div id="question-text" class="text-lg md:text-xl font-semibold text-slate-800 leading-relaxed">
                         Pertanyaan...
-                    </h3>
+                    </div>
                 </div>
 
-                <!-- Options List -->
+                <!-- Options / Text Input List -->
                 <div id="options-container" class="space-y-3"></div>
             </div>
 
@@ -278,6 +278,99 @@
                 answer: item.ans
             };
         });
+
+        const ieltsPassage1 = `<div class="mb-4 p-4 bg-slate-50 border-l-4 border-amber-500 rounded-r-xl text-sm font-normal text-slate-700 space-y-2 leading-relaxed max-h-72 overflow-y-auto">
+            <p class="text-xs font-bold uppercase tracking-wider text-amber-700">Reading Passage 1 — The Forgotten History of Ice Harvesting (Questions 1–13)</p>
+            <p>Before the invention of mechanical refrigeration in the late nineteenth century, keeping perishable food fresh during warm summer months presented a major logistical challenge for growing urban populations. In regions with freezing winters, however, an ingenious seasonal industry emerged to bridge the gap between winter abundance and summer scarcity. Natural ice harvesting, which reached its commercial peak in North America and Northern Europe during the mid-1800s, transformed frozen lakes and rivers into valuable commodities traded across oceans.</p>
+            <p>Although ancient civilizations in Persia, China, and Rome stored snow and mountain ice in insulated underground pits, large-scale commercial ice distribution began in earnest in 1806. That year, a Boston entrepreneur named Frederic Tudor shipped 130 tons of ice cut from a Massachusetts pond to the Caribbean island of Martinique. Despite widespread skepticism from merchants who predicted his cargo would melt before arrival, Tudor insulated the blocks with sawdust and retained a substantial portion of the shipment. Over the following decades, Tudor refined his insulation techniques and established ice houses in port cities as distant as Havana, Rio de Janeiro, and Calcutta.</p>
+            <p>A decisive technological breakthrough occurred in 1825 when Nathaniel Jarvis Wyeth, one of Tudor's suppliers at Fresh Pond in Cambridge, Massachusetts, invented the horse-drawn ice plow. Prior to Wyeth's innovation, workers relied on hand saws and axes to extract irregular chunks of ice that were difficult to pack tightly inside ship holds or storage warehouses. Wyeth's plow featured parallel metal blades that scored the frozen surface into uniform rectangular grids, allowing crews to saw and bar off standardized blocks quickly. This single invention reduced harvesting labor costs by more than half and made mass exportation economically viable.</p>
+            <p>Harvesting operations typically commenced once lake ice reached a thickness of at least thirty centimeters, usually between January and February. First, workers scraped away surface snow using wooden scoops, because snow acted as an insulating blanket that slowed downward freezing. Next, horses fitted with spiked shoes pulled the marking and cutting plows across the cleared expanse. Men wielding long-handled chisels then separated the grooved strips into floating rafts, which were guided along open water channels toward steam-powered conveyor belts leading into massive timber ice houses.</p>
+            <p>Designing an effective ice house required careful attention to thermal dynamics. Walls were constructed with double timber framing packed with dry sawdust, wood shavings, or cork to block heat transfer. Equally important was drainage: any meltwater pooling at the bottom of the stack accelerated further melting, so floors were sloped and lined with gravel to channel water away immediately. Well-built ice houses along the Hudson River in New York could store up to 50,000 tons of ice through a humid summer with less than fifteen percent loss.</p>
+            <p>The availability of inexpensive natural ice reshaped domestic life and urban diets. Households purchased wooden iceboxes-insulated cabinets cooled by a block of ice delivered weekly by horse-drawn wagons-enabling families to store fresh milk, meat, and vegetables safely. Railroads also adopted refrigerated boxcars packed with ice, allowing agricultural producers in the American Midwest and California to ship fresh produce and dressed beef to East Coast cities thousands of kilometers away.</p>
+            <p>By the 1890s, however, the natural ice trade faced mounting pressures on two fronts. Industrial pollution and sewage runoff increasingly contaminated rivers near expanding cities, raising public health concerns about bacteria trapped inside natural ice. Simultaneously, advances in ammonia-compression cooling enabled factories to produce artificial ice locally year-round, free from weather uncertainties and transport costs. Within three decades, mechanical ice plants had largely replaced the winter harvest, bringing an end to one of the nineteenth century's most remarkable cold-chain enterprises.</p>
+        </div>`;
+
+        const ieltsPassage2 = `<div class="mb-4 p-4 bg-slate-50 border-l-4 border-amber-500 rounded-r-xl text-sm font-normal text-slate-700 space-y-2 leading-relaxed max-h-72 overflow-y-auto">
+            <p class="text-xs font-bold uppercase tracking-wider text-amber-700">Reading Passage 2 — Acoustic Ecology and the Underwater Soundscape (Questions 14–26)</p>
+            <p><strong>A</strong> For terrestrial animals, vision is often the primary sensory channel for navigating environments, locating food, and detecting predators. Beneath the ocean surface, however, sunlight penetrates only the upper couple of hundred meters, and suspended particles frequently limit visibility to a few meters. In contrast, sound travels roughly four and a half times faster in seawater than in air and can propagate across entire ocean basins with minimal energy loss. Consequently, marine organisms have evolved over millions of years to rely predominantly on acoustic cues for survival.</p>
+            <p><strong>B</strong> Ecologists refer to the totality of sounds occurring within a given environment as its "soundscape," which comprises three distinct components. Biophony encompasses all sounds generated by non-human living organisms, ranging from the low-frequency songs of baleen whales to the high-pitched clicks of echolocating dolphins and the crackling chorus of snapping shrimp on coral reefs. Geophony includes non-biological natural sounds such as breaking waves, rainfall, underwater earthquakes, and shifting sea ice. The third category, anthrophony, consists of sounds produced by human activities, including commercial shipping, seismic airgun surveys for offshore oil, pile-driving for marine construction, and naval sonar.</p>
+            <p><strong>C</strong> Over the past seventy years, rapid growth in global maritime trade has dramatically altered the acoustic profile of the world's oceans. Large container vessels and tankers generate continuous low-frequency noise primarily through propeller cavitation-the formation and collapse of vapor bubbles around spinning blades. Because these low frequencies overlap directly with the communication bands used by large whales, ambient underwater noise along major shipping lanes has doubled roughly every decade since the mid-twentieth century. Marine biologists warn that this persistent acoustic haze creates a phenomenon known as "auditory masking," effectively shrinking the distance over which whales can maintain contact with mates or calves.</p>
+            <p><strong>D</strong> Auditory masking is not confined to large cetaceans; fish and invertebrates also suffer measurable behavioral and physiological disruption. Laboratory and field experiments on damselfish and cod have demonstrated that elevated boat noise impairs their ability to detect approaching predators, resulting in higher mortality rates. Similarly, larval coral polyps and juvenile reef fish use the natural biophony of healthy reefs as an acoustic beacon to guide them toward suitable settlement habitats. When anthropogenic noise drowns out reef sounds, fewer larvae successfully locate and colonize degraded reef structures, slowing ecological recovery.</p>
+            <p><strong>E</strong> Beyond behavioral interference, intense impulsive sounds can inflict direct physical harm. Seismic surveys conducted to map subsea geological formations rely on arrays of airguns that fire high-pressure acoustic blasts every ten to fifteen seconds for weeks at a time. Studies have documented damage to the sensory hair cells inside the inner ears of fish exposed to nearby airgun discharges, as well as mass strandings of deep-diving beaked whales linked to high-intensity mid-frequency military sonar exercises. Even chronic moderate noise elevates stress hormones such as cortisol in marine mammals, potentially weakening immune function and reproductive success over time.</p>
+            <p><strong>F</strong> Fortunately, unlike chemical pollutants or plastic debris that persist in marine ecosystems for centuries, underwater noise dissipates the moment its source is quieted. Engineers and naval architects have already developed quieter hull designs, wake-equalizing ducts, and modified propeller geometries that substantially reduce cavitation noise while simultaneously improving fuel efficiency. In several busy coastal regions, port authorities have introduced voluntary speed-reduction zones; slowing a cargo vessel by just ten percent can cut its acoustic output by nearly forty percent and also lower the risk of fatal ship strikes on whales.</p>
+            <p><strong>G</strong> Recognizing the urgency of the issue, international regulatory bodies have begun integrating underwater noise into marine conservation frameworks. In 2023, the International Maritime Organization updated its guidelines for reducing underwater radiated noise from commercial shipping, while European Union marine directives now classify underwater sound as a formal indicator of environmental status. Alongside engineering upgrades, researchers are deploying networks of autonomous hydrophones across ocean basins to monitor acoustic trends in real time, aiming to restore quieter seas for marine life.</p>
+        </div>`;
+
+        const ieltsPassage3 = `<div class="mb-4 p-4 bg-slate-50 border-l-4 border-amber-500 rounded-r-xl text-sm font-normal text-slate-700 space-y-2 leading-relaxed max-h-72 overflow-y-auto">
+            <p class="text-xs font-bold uppercase tracking-wider text-amber-700">Reading Passage 3 — Cognitive Load Theory and Instructional Design (Questions 27–40)</p>
+            <p>For decades, educational psychologists have sought to understand why certain instructional methods enable learners to master complex subjects effortlessly while others leave students overwhelmed and confused. One of the most influential frameworks to emerge from this inquiry is Cognitive Load Theory (CLT), formulated by Australian educational psychologist John Sweller in the late 1980s. Grounded in models of human memory architecture, CLT posits that instructional design is most effective when it aligns with the structural limitations of the human brain's information-processing system.</p>
+            <p>At the core of CLT lies the distinction between working memory and long-term memory. Working memory-the conscious mental workspace where new information is temporarily held and manipulated-is notoriously constrained. Classic research by George Miller suggested that individuals could retain roughly seven items at once, though subsequent studies by Nelson Cowan revised this capacity downward to approximately four chunks of novel information when rehearsal is prevented. Furthermore, information in working memory decays within seconds unless actively processed. By contrast, long-term memory has a virtually limitless capacity and stores knowledge in organized cognitive structures known as "schemas." When a learner integrates new facts into an existing schema, multiple elements can be retrieved as a single automated unit, thereby bypassing working memory bottlenecks.</p>
+            <p>Sweller categorized the demands placed on working memory during learning into three distinct types of cognitive load: intrinsic, extraneous, and germane. Intrinsic load refers to the inherent difficulty of the material itself, which is determined by the number of interacting elements that must be processed simultaneously. Learning isolated vocabulary words in a foreign language, for example, imposes low intrinsic load because each word can be memorized independently. Conversely, constructing grammatically accurate sentences requires coordinating vocabulary, verb tense, word order, and agreement simultaneously, generating high intrinsic load. While educators cannot alter the fundamental complexity of a topic, they can manage intrinsic load by sequencing instruction from simple components to integrated wholes.</p>
+            <p>Extraneous load, on the other hand, arises not from the subject matter but from poorly designed instructional materials that force learners to expend mental effort on unproductive activities. A classic manifestation is the "split-attention effect," which occurs when students must mentally integrate spatially separated sources of information-such as a geometry diagram printed on one page and its explanatory text placed below or on the opposite page. Searching back and forth between text and diagram consumes scarce working memory resources before genuine learning even begins. Similarly, presenting identical text simultaneously on screen and through spoken narration creates a "redundancy effect," overloading visual and auditory channels rather than reinforcing comprehension.</p>
+            <p>The third category, germane load, represents the constructive cognitive effort devoted directly to building, refining, and automating schemas in long-term memory. Because working memory has a fixed ceiling, the sum of intrinsic, extraneous, and germane load cannot exceed a learner's available capacity. Consequently, the central objective of instructional design under CLT is to minimize extraneous load so that mental bandwidth remains available for germane processing. To achieve this, Sweller and his colleagues demonstrated the "worked-example effect": novice learners acquire problem-solving schemas far more efficiently by studying step-by-step worked solutions than by attempting to solve numerous unguided practice problems through trial and error.</p>
+            <p>Intriguingly, CLT researchers discovered that instructional techniques beneficial for beginners can actually impede more experienced learners-a phenomenon termed the "expertise reversal effect." As students develop rich internal schemas, detailed step-by-step guidance becomes redundant and conflicts with their automated routines, generating unnecessary extraneous load. Effective instruction must therefore adapt dynamically: scaffolding and worked examples should be gradually faded out as learner competence increases, transitioning toward independent problem-solving tasks.</p>
+            <p>Despite its widespread adoption in curriculum development, medical training, and multimedia learning, Cognitive Load Theory has attracted constructive criticism from scholars who note methodological challenges. Critics point out that measuring the three types of cognitive load independently in real-time classroom settings remains difficult, as self-report questionnaires often conflate mental effort with perceived task difficulty. Additionally, some researchers argue that CLT places insufficient emphasis on motivational, emotional, and social dimensions of learning, which influence how willingly students allocate cognitive effort. Nevertheless, by providing empirical principles grounded in human memory architecture, CLT continues to offer educators a rigorous foundation for designing clearer, more humane learning environments.</p>
+        </div>`;
+
+        const tfngOpts = ["TRUE", "FALSE", "NOT GIVEN"];
+        const ynnOpts = ["YES", "NO", "NOT GIVEN"];
+        const paraOpts = ["A", "B", "C", "D", "E", "F", "G"];
+        const endOpts = [
+            "A. frees up working memory capacity for constructive schema building.",
+            "B. eliminates the need for learners to practice problem-solving independently.",
+            "C. helps educators manage high intrinsic load for beginners.",
+            "D. allows learners to retrieve grouped knowledge as a single unit.",
+            "E. prevents advanced learners from being hindered by unnecessary guidance.",
+            "F. increases the speed at which sensory information decays in working memory."
+        ];
+
+        const ieltsQuestions = [
+            // --- PASSAGE 1 (Q1 - Q13) ---
+            { id: 1, section: "IELTS Academic Reading - Passage 1", audioUrl: "", type: "choice", question: `${ieltsPassage1}<div><span class="font-bold text-amber-700">[Q1 — TRUE / FALSE / NOT GIVEN]</span> Ancient societies were the first to transport harvested ice across oceans for trade.</div>`, options: tfngOpts, answer: 1 },
+            { id: 2, section: "IELTS Academic Reading - Passage 1", audioUrl: "", type: "choice", question: `${ieltsPassage1}<div><span class="font-bold text-amber-700">[Q2 — TRUE / FALSE / NOT GIVEN]</span> Most businesspeople initially doubted that Frederic Tudor's 1806 ice shipment would succeed.</div>`, options: tfngOpts, answer: 0 },
+            { id: 3, section: "IELTS Academic Reading - Passage 1", audioUrl: "", type: "choice", question: `${ieltsPassage1}<div><span class="font-bold text-amber-700">[Q3 — TRUE / FALSE / NOT GIVEN]</span> Before 1825, uneven ice shapes made efficient storage on vessels difficult.</div>`, options: tfngOpts, answer: 0 },
+            { id: 4, section: "IELTS Academic Reading - Passage 1", audioUrl: "", type: "choice", question: `${ieltsPassage1}<div><span class="font-bold text-amber-700">[Q4 — TRUE / FALSE / NOT GIVEN]</span> Nathaniel Jarvis Wyeth later became the sole owner of Frederic Tudor's shipping company.</div>`, options: tfngOpts, answer: 2 },
+            { id: 5, section: "IELTS Academic Reading - Passage 1", audioUrl: "", type: "choice", question: `${ieltsPassage1}<div><span class="font-bold text-amber-700">[Q5 — TRUE / FALSE / NOT GIVEN]</span> Snow was removed from frozen lakes because it prevented the ice beneath from thickening.</div>`, options: tfngOpts, answer: 0 },
+            { id: 6, section: "IELTS Academic Reading - Passage 1", audioUrl: "", type: "choice", question: `${ieltsPassage1}<div><span class="font-bold text-amber-700">[Q6 — TRUE / FALSE / NOT GIVEN]</span> Stagnant meltwater inside an ice house caused the remaining ice to melt faster.</div>`, options: tfngOpts, answer: 0 },
+            { id: 7, section: "IELTS Academic Reading - Passage 1", audioUrl: "", type: "text", placeholder: "NO MORE THAN TWO WORDS AND/OR A NUMBER", question: `${ieltsPassage1}<div><span class="font-bold text-amber-700">[Q7 — Note Completion]</span> Early Exports: Frederic Tudor used <strong>__________</strong> during sea voyages to prevent his ice blocks from melting.</div>`, acceptedAnswers: ["sawdust"] },
+            { id: 8, section: "IELTS Academic Reading - Passage 1", audioUrl: "", type: "text", placeholder: "NO MORE THAN TWO WORDS AND/OR A NUMBER", question: `${ieltsPassage1}<div><span class="font-bold text-amber-700">[Q8 — Note Completion]</span> Harvesting Process: Cutting began after ice grew to a minimum thickness of <strong>__________</strong>.</div>`, acceptedAnswers: ["thirty centimeters", "30 centimeters", "thirty centimetres", "30 centimetres", "thirty", "30"] },
+            { id: 9, section: "IELTS Academic Reading - Passage 1", audioUrl: "", type: "text", placeholder: "NO MORE THAN TWO WORDS AND/OR A NUMBER", question: `${ieltsPassage1}<div><span class="font-bold text-amber-700">[Q9 — Note Completion]</span> Horses wearing <strong>__________</strong> dragged plows across the cleared lake surface.</div>`, acceptedAnswers: ["spiked shoes"] },
+            { id: 10, section: "IELTS Academic Reading - Passage 1", audioUrl: "", type: "text", placeholder: "NO MORE THAN TWO WORDS AND/OR A NUMBER", question: `${ieltsPassage1}<div><span class="font-bold text-amber-700">[Q10 — Note Completion]</span> Floating ice rafts were moved into storage buildings using <strong>__________</strong>.</div>`, acceptedAnswers: ["conveyor belts", "steam-powered conveyor belts"] },
+            { id: 11, section: "IELTS Academic Reading - Passage 1", audioUrl: "", type: "text", placeholder: "NO MORE THAN TWO WORDS AND/OR A NUMBER", question: `${ieltsPassage1}<div><span class="font-bold text-amber-700">[Q11 — Note Completion]</span> Ice House Construction: Floors were built on an angle and covered with <strong>__________</strong> to drain water.</div>`, acceptedAnswers: ["gravel"] },
+            { id: 12, section: "IELTS Academic Reading - Passage 1", audioUrl: "", type: "text", placeholder: "NO MORE THAN TWO WORDS AND/OR A NUMBER", question: `${ieltsPassage1}<div><span class="font-bold text-amber-700">[Q12 — Note Completion]</span> Decline of the Industry: Urban rivers became polluted by industrial waste and <strong>__________</strong>.</div>`, acceptedAnswers: ["sewage runoff", "sewage"] },
+            { id: 13, section: "IELTS Academic Reading - Passage 1", audioUrl: "", type: "text", placeholder: "NO MORE THAN TWO WORDS AND/OR A NUMBER", question: `${ieltsPassage1}<div><span class="font-bold text-amber-700">[Q13 — Note Completion]</span> Factories began manufacturing <strong>__________</strong> throughout the year using ammonia compression.</div>`, acceptedAnswers: ["artificial ice"] },
+
+            // --- PASSAGE 2 (Q14 - Q26) ---
+            { id: 14, section: "IELTS Academic Reading - Passage 2", audioUrl: "", type: "choice", question: `${ieltsPassage2}<div><span class="font-bold text-amber-700">[Q14 — Paragraph Information (A–G)]</span> An explanation of how young marine organisms use natural sound to find a place to live.</div>`, options: paraOpts, answer: 3 },
+            { id: 15, section: "IELTS Academic Reading - Passage 2", audioUrl: "", type: "choice", question: `${ieltsPassage2}<div><span class="font-bold text-amber-700">[Q15 — Paragraph Information (A–G)]</span> A comparison between how quickly sound moves through water versus through the atmosphere.</div>`, options: paraOpts, answer: 0 },
+            { id: 16, section: "IELTS Academic Reading - Passage 2", audioUrl: "", type: "choice", question: `${ieltsPassage2}<div><span class="font-bold text-amber-700">[Q16 — Paragraph Information (A–G)]</span> A contrast between noise pollution and other forms of ocean contamination.</div>`, options: paraOpts, answer: 5 },
+            { id: 17, section: "IELTS Academic Reading - Passage 2", audioUrl: "", type: "choice", question: `${ieltsPassage2}<div><span class="font-bold text-amber-700">[Q17 — Paragraph Information (A–G)]</span> A classification of underwater sounds into three separate categories.</div>`, options: paraOpts, answer: 1 },
+            { id: 18, section: "IELTS Academic Reading - Passage 2", audioUrl: "", type: "choice", question: `${ieltsPassage2}<div><span class="font-bold text-amber-700">[Q18 — Paragraph Information (A–G)]</span> Evidence that reducing vessel velocity lowers both noise levels and collisions with animals.</div>`, options: paraOpts, answer: 5 },
+            { id: 19, section: "IELTS Academic Reading - Passage 2", audioUrl: "", type: "choice", question: `${ieltsPassage2}<div><span class="font-bold text-amber-700">[Q19 — Paragraph Information (A–G)]</span> Details of physical injury to fish caused by oil and gas exploration equipment.</div>`, options: paraOpts, answer: 4 },
+            { id: 20, section: "IELTS Academic Reading - Passage 2", audioUrl: "", type: "text", placeholder: "ONE WORD ONLY", question: `${ieltsPassage2}<div><span class="font-bold text-amber-700">[Q20 — Summary Completion]</span> Most low-frequency vessel noise is produced by propeller <strong>__________</strong>, which occurs when bubbles form and burst near rotating blades.</div>`, acceptedAnswers: ["cavitation"] },
+            { id: 21, section: "IELTS Academic Reading - Passage 2", audioUrl: "", type: "text", placeholder: "ONE WORD ONLY", question: `${ieltsPassage2}<div><span class="font-bold text-amber-700">[Q21 — Summary Completion]</span> Because these sound frequencies match those used by whales, noise in busy shipping routes has doubled every <strong>__________</strong> since the 1950s.</div>`, acceptedAnswers: ["decade"] },
+            { id: 22, section: "IELTS Academic Reading - Passage 2", audioUrl: "", type: "text", placeholder: "ONE WORD ONLY", question: `${ieltsPassage2}<div><span class="font-bold text-amber-700">[Q22 — Summary Completion]</span> This leads to auditory <strong>__________</strong>, reducing the range at which whales can communicate.</div>`, acceptedAnswers: ["masking"] },
+            { id: 23, section: "IELTS Academic Reading - Passage 2", audioUrl: "", type: "text", placeholder: "ONE WORD ONLY", question: `${ieltsPassage2}<div><span class="font-bold text-amber-700">[Q23 — Summary Completion]</span> In addition, ongoing exposure to noise can raise levels of <strong>__________</strong>, a hormone associated with stress in marine mammals.</div>`, acceptedAnswers: ["cortisol"] },
+            { id: 24, section: "IELTS Academic Reading - Passage 2", audioUrl: "", type: "choice", question: `${ieltsPassage2}<div><span class="font-bold text-amber-700">[Q24 — Multiple Choice]</span> According to Paragraph A, why do marine animals depend primarily on sound rather than sight?</div>`, options: ["A. Marine predators are unable to see in deep water.", "B. Light has limited reach underwater while sound travels efficiently.", "C. Seawater amplifies visual signals only near coral reefs.", "D. Marine species lack the anatomical structures needed for sharp vision."], answer: 1 },
+            { id: 25, section: "IELTS Academic Reading - Passage 2", audioUrl: "", type: "choice", question: `${ieltsPassage2}<div><span class="font-bold text-amber-700">[Q25 — Multiple Choice]</span> What did experiments involving damselfish and cod reveal?</div>`, options: ["A. They migrate away from shipping lanes during breeding seasons.", "B. Boat noise increases their vulnerability to predators.", "C. They produce louder alarm calls when vessels pass overhead.", "D. Juvenile fish adapt rapidly to chronic engine noise."], answer: 1 },
+            { id: 26, section: "IELTS Academic Reading - Passage 2", audioUrl: "", type: "choice", question: `${ieltsPassage2}<div><span class="font-bold text-amber-700">[Q26 — Multiple Choice]</span> What is mentioned as an added benefit of redesigning ship propellers and hulls?</div>`, options: ["A. Vessels can navigate safely through shallow coral reefs.", "B. Ships require less fuel to operate.", "C. Port authorities waive inspection fees for modified vessels.", "D. Maintenance intervals for engines are doubled."], answer: 1 },
+
+            // --- PASSAGE 3 (Q27 - Q40) ---
+            { id: 27, section: "IELTS Academic Reading - Passage 3", audioUrl: "", type: "choice", question: `${ieltsPassage3}<div><span class="font-bold text-amber-700">[Q27 — Multiple Choice]</span> What is the primary premise of Cognitive Load Theory as developed by John Sweller?</div>`, options: ["A. Students learn best when exposed to maximum mental stimulation.", "B. Teaching methods should respect the natural limits of human memory processing.", "C. Long-term memory capacity varies significantly among adult learners.", "D. Traditional classroom lectures are superior to multimedia instruction."], answer: 1 },
+            { id: 28, section: "IELTS Academic Reading - Passage 3", audioUrl: "", type: "choice", question: `${ieltsPassage3}<div><span class="font-bold text-amber-700">[Q28 — Multiple Choice]</span> How does Nelson Cowan's research differ from George Miller's earlier findings?</div>`, options: ["A. Cowan concluded that working memory holds fewer new items than Miller estimated.", "B. Cowan proved that long-term memory decays rapidly without constant rehearsal.", "C. Cowan demonstrated that schemas are stored inside working memory.", "D. Cowan argued that working memory capacity increases indefinitely with age."], answer: 0 },
+            { id: 29, section: "IELTS Academic Reading - Passage 3", audioUrl: "", type: "choice", question: `${ieltsPassage3}<div><span class="font-bold text-amber-700">[Q29 — Multiple Choice]</span> Why does learning isolated foreign vocabulary impose a low intrinsic load?</div>`, options: ["A. Vocabulary words are always linked to existing native-language schemas.", "B. Individual words do not need to be processed together with other elements.", "C. Spoken words require less auditory processing than written grammar rules.", "D. Memorizing vocabulary relies exclusively on long-term memory."], answer: 1 },
+            { id: 30, section: "IELTS Academic Reading - Passage 3", audioUrl: "", type: "choice", question: `${ieltsPassage3}<div><span class="font-bold text-amber-700">[Q30 — Multiple Choice]</span> What causes the "split-attention effect" in instructional materials?</div>`, options: ["A. Including background music while students read complex texts.", "B. Placing related visual and written information apart from each other.", "C. Asking students to study two unrelated academic subjects simultaneously.", "D. Reading aloud text that already appears on a presentation slide."], answer: 1 },
+            { id: 31, section: "IELTS Academic Reading - Passage 3", audioUrl: "", type: "choice", question: `${ieltsPassage3}<div><span class="font-bold text-amber-700">[Q31 — Multiple Choice]</span> According to the "expertise reversal effect," what happens as learners become more skilled?</div>`, options: ["A. They require more detailed worked examples to avoid careless mistakes.", "B. Their working memory capacity expands to hold twice as many chunks.", "C. Extensive step-by-step guidance slows them down by creating extraneous load.", "D. They rely less on long-term schemas when solving familiar problems."], answer: 2 },
+            { id: 32, section: "IELTS Academic Reading - Passage 3", audioUrl: "", type: "choice", question: `${ieltsPassage3}<div><span class="font-bold text-amber-700">[Q32 — YES / NO / NOT GIVEN]</span> Teachers can reduce the inherent difficulty of a complex subject by rewriting textbooks.</div>`, options: ynnOpts, answer: 1 },
+            { id: 33, section: "IELTS Academic Reading - Passage 3", audioUrl: "", type: "choice", question: `${ieltsPassage3}<div><span class="font-bold text-amber-700">[Q33 — YES / NO / NOT GIVEN]</span> Reading aloud identical text shown on a screen improves student retention.</div>`, options: ynnOpts, answer: 1 },
+            { id: 34, section: "IELTS Academic Reading - Passage 3", audioUrl: "", type: "choice", question: `${ieltsPassage3}<div><span class="font-bold text-amber-700">[Q34 — YES / NO / NOT GIVEN]</span> Novice learners form schemas faster when studying completed examples rather than solving problems unassisted.</div>`, options: ynnOpts, answer: 0 },
+            { id: 35, section: "IELTS Academic Reading - Passage 3", audioUrl: "", type: "choice", question: `${ieltsPassage3}<div><span class="font-bold text-amber-700">[Q35 — YES / NO / NOT GIVEN]</span> Self-report surveys are currently the most accurate tool for distinguishing between intrinsic and germane load.</div>`, options: ynnOpts, answer: 1 },
+            { id: 36, section: "IELTS Academic Reading - Passage 3", audioUrl: "", type: "choice", question: `${ieltsPassage3}<div><span class="font-bold text-amber-700">[Q36 — YES / NO / NOT GIVEN]</span> Emotional and motivational factors can affect how much mental effort learners invest in a task.</div>`, options: ynnOpts, answer: 0 },
+            { id: 37, section: "IELTS Academic Reading - Passage 3", audioUrl: "", type: "choice", question: `${ieltsPassage3}<div><span class="font-bold text-amber-700">[Q37 — Sentence Ending (A–F)]</span> Schemas stored in long-term memory...</div>`, options: endOpts, answer: 3 },
+            { id: 38, section: "IELTS Academic Reading - Passage 3", audioUrl: "", type: "choice", question: `${ieltsPassage3}<div><span class="font-bold text-amber-700">[Q38 — Sentence Ending (A–F)]</span> Sequencing lessons from simple parts to complex wholes...</div>`, options: endOpts, answer: 2 },
+            { id: 39, section: "IELTS Academic Reading - Passage 3", audioUrl: "", type: "choice", question: `${ieltsPassage3}<div><span class="font-bold text-amber-700">[Q39 — Sentence Ending (A–F)]</span> Reducing extraneous cognitive load...</div>`, options: endOpts, answer: 0 },
+            { id: 40, section: "IELTS Academic Reading - Passage 3", audioUrl: "", type: "choice", question: `${ieltsPassage3}<div><span class="font-bold text-amber-700">[Q40 — Sentence Ending (A–F)]</span> Gradually removing instructional scaffolding...</div>`, options: endOpts, answer: 4 }
+        ];
 
         const testBank = {
             toefl: [
@@ -471,16 +564,7 @@
                 { id: 99, section: "TOEIC - Listening Part 4", audioUrl: AUDIO_TOEIC, question: "What did Julius like about the GT Telecom Web site?", options: ["It is easy to get from page to page.", "The company logo appears frequently.", "Customers can pay their bills online.", "It contains the company's address."], answer: 0 },
                 { id: 100, section: "TOEIC - Listening Part 4", audioUrl: AUDIO_TOEIC, question: "What will be added to the GT Telecom Web site?", options: ["More pictures of GT products", "Features for managing accounts online", "Photos of a celebrity spokesperson", "Product reviews from GT customers"], answer: 3 }
             ],
-            ielts: [
-                {
-                    id: 1,
-                    section: "IELTS - Academic Listening",
-                    audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
-                    question: "[IELTS] According to the speaker, what is the main cause of the urban heat island effect in modern cities?",
-                    options: ["Excessive vehicle emissions during rush hour", "The high concentration of dark asphalt and concrete surfaces absorbing heat", "Lack of underground water drainage systems", "Industrial heating appliances operating at night"],
-                    answer: 1
-                }
-            ]
+            ielts: ieltsQuestions
         };
 
         let participantData = { name: "", institution: "" };
@@ -490,6 +574,23 @@
         let userAnswers = {};
         let timerInterval;
         let timeLeft = 45 * 60;
+
+        function normalizeText(str) {
+            return String(str || "")
+                .trim()
+                .toLowerCase()
+                .replace(/\s+/g, " ");
+        }
+
+        function isQuestionCorrect(q, userVal) {
+            if (userVal === undefined || userVal === null) return false;
+            if (q.type === "text") {
+                const normalizedUser = normalizeText(userVal);
+                if (!normalizedUser) return false;
+                return (q.acceptedAnswers || []).some(ans => normalizeText(ans) === normalizedUser);
+            }
+            return userVal === q.answer;
+        }
 
         function startTest(type) {
             let nameInput = document.getElementById('participant-name').value.trim();
@@ -513,6 +614,7 @@
 
             currentQuestionIndex = 0;
             userAnswers = {};
+            timeLeft = type === 'ielts' ? 60 * 60 : 45 * 60;
 
             document.getElementById('header-subtitle').textContent = `${participantData.name} (${participantData.institution})`;
 
@@ -529,6 +631,12 @@
         }
 
         function startTimer() {
+            clearInterval(timerInterval);
+            let initMin = Math.floor(timeLeft / 60);
+            let initSec = timeLeft % 60;
+            document.getElementById('time-remaining').textContent =
+                `${initMin.toString().padStart(2, '0')}:${initSec.toString().padStart(2, '0')}`;
+
             timerInterval = setInterval(() => {
                 if (timeLeft <= 0) {
                     clearInterval(timerInterval);
@@ -576,19 +684,30 @@
 
             let optionsContainer = document.getElementById('options-container');
             optionsContainer.innerHTML = '';
-            
-            q.options.forEach((opt, index) => {
-                let isChecked = userAnswers[currentQuestionIndex] === index ? 'checked' : '';
-                let borderClass = isChecked ? 'border-indigo-600 bg-indigo-50/50' : 'border-slate-200 hover:bg-slate-50';
-                
-                let optionDiv = document.createElement('label');
-                optionDiv.className = `flex items-center space-x-3 p-4 border rounded-xl cursor-pointer transition ${borderClass}`;
-                optionDiv.innerHTML = `
-                    <input type="radio" name="option" value="${index}" ${isChecked} onclick="selectAnswer(${index})" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500">
-                    <span class="text-slate-700 font-medium">${opt}</span>
+
+            if (q.type === "text") {
+                let currentVal = userAnswers[currentQuestionIndex] || "";
+                let inputWrapper = document.createElement('div');
+                inputWrapper.className = "space-y-2";
+                inputWrapper.innerHTML = `
+                    <label class="block text-xs font-bold uppercase tracking-wider text-amber-700">${q.placeholder || "Jawaban Singkat"}</label>
+                    <input type="text" value="${currentVal.replace(/"/g, '&quot;')}" oninput="selectTextAnswer(this.value)" placeholder="Ketik jawaban Anda di sini..." class="w-full px-4 py-3 border-2 border-slate-300 rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-amber-500 focus:outline-none text-slate-800 font-medium bg-white">
                 `;
-                optionsContainer.appendChild(optionDiv);
-            });
+                optionsContainer.appendChild(inputWrapper);
+            } else {
+                q.options.forEach((opt, index) => {
+                    let isChecked = userAnswers[currentQuestionIndex] === index ? 'checked' : '';
+                    let borderClass = isChecked ? 'border-indigo-600 bg-indigo-50/50' : 'border-slate-200 hover:bg-slate-50';
+                    
+                    let optionDiv = document.createElement('label');
+                    optionDiv.className = `flex items-center space-x-3 p-4 border rounded-xl cursor-pointer transition ${borderClass}`;
+                    optionDiv.innerHTML = `
+                        <input type="radio" name="option" value="${index}" ${isChecked} onclick="selectAnswer(${index})" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500">
+                        <span class="text-slate-700 font-medium">${opt}</span>
+                    `;
+                    optionsContainer.appendChild(optionDiv);
+                });
+            }
 
             document.getElementById('prev-btn').style.display = currentQuestionIndex === 0 ? 'none' : 'block';
             if (currentQuestionIndex === currentQuestions.length - 1) {
@@ -603,6 +722,10 @@
         function selectAnswer(index) {
             userAnswers[currentQuestionIndex] = index;
             loadQuestion();
+        }
+
+        function selectTextAnswer(val) {
+            userAnswers[currentQuestionIndex] = val;
         }
 
         function nextQuestion() {
@@ -627,7 +750,7 @@
 
             let correctCount = 0;
             currentQuestions.forEach((q, idx) => {
-                if (userAnswers[idx] === q.answer) {
+                if (isQuestionCorrect(q, userAnswers[idx])) {
                     correctCount++;
                 }
             });
@@ -638,7 +761,7 @@
             document.getElementById('result-screen').classList.remove('hidden');
             document.getElementById('timer-box').classList.add('hidden');
             
-            let labelMap = { toefl: 'Simulasi TOEFL PBT Model Test', toeic: 'Simulasi TOEIC', ielts: 'Simulasi IELTS Academic' };
+            let labelMap = { toefl: 'Simulasi TOEFL PBT Model Test', toeic: 'Simulasi TOEIC', ielts: 'Simulasi IELTS Academic Reading' };
             document.getElementById('result-category').textContent = labelMap[currentTestType];
             document.getElementById('res-name').textContent = participantData.name;
             document.getElementById('res-inst').textContent = participantData.institution;
